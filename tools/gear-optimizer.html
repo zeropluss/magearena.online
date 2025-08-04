@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mage Gear Optimizer - Equipment Setup Tool | MageArena.online</title>
+    <meta name="description" content="Optimize your mage equipment setup for Steam Mage Arena and OSRS. Compare gear combinations, calculate stats, and find the perfect magical combat loadout.">
+    <meta name="keywords" content="mage gear optimizer, equipment calculator, steam mage arena, osrs gear, magic equipment">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mage Gear Optimizer - Equipment Setup Tool">
+    <meta property="og:description" content="Optimize your magical equipment setup with our interactive gear comparison tool.">
+    <meta property="og:url" content="https://magearena.online/tools/gear-optimizer.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/gear-optimizer.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .optimizer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .gear-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .equipment-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .equipment-slot {
+            background: var(--bg-primary);
+            border: 2px dashed var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .equipment-slot:hover {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .equipment-slot.filled {
+            border-style: solid;
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .slot-name {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .slot-item {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .slot-stats {
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+
+        .stats-display {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .total-stats {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .total-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 0.5rem;
+        }
+
+        .total-label {
+            color: var(--text-secondary);
+        }
+
+        .stat-breakdown {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 0.25rem;
+        }
+
+        .stat-name {
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .equipment-browser {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .browser-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .equipment-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .equipment-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .equipment-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .equipment-type {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .equipment-stats {
+            font-size: 0.875rem;
+        }
+
+        .equipment-stat {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .optimizer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">⚔️ Gear Optimizer</h1>
+                <p class="tool-description">
+                    Optimize your magical equipment setup for maximum effectiveness. 
+                    Compare gear combinations and find the perfect loadout for your playstyle.
+                </p>
+            </div>
+
+            <div class="optimizer-grid">
+                <div class="gear-section">
+                    <h3 class="section-title">🎽 Equipment Slots</h3>
+                    
+                    <div class="equipment-slots">
+                        <div class="equipment-slot" onclick="selectSlot('helmet')">
+                            <div class="slot-name">Helmet</div>
+                            <div class="slot-item" id="helmet-item">Empty</div>
+                            <div class="slot-stats" id="helmet-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('amulet')">
+                            <div class="slot-name">Amulet</div>
+                            <div class="slot-item" id="amulet-item">Empty</div>
+                            <div class="slot-stats" id="amulet-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('cape')">
+                            <div class="slot-name">Cape</div>
+                            <div class="slot-item" id="cape-item">Empty</div>
+                            <div class="slot-stats" id="cape-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('weapon')">
+                            <div class="slot-name">Weapon</div>
+                            <div class="slot-item" id="weapon-item">Empty</div>
+                            <div class="slot-stats" id="weapon-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('body')">
+                            <div class="slot-name">Body</div>
+                            <div class="slot-item" id="body-item">Empty</div>
+                            <div class="slot-stats" id="body-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('shield')">
+                            <div class="slot-name">Shield</div>
+                            <div class="slot-item" id="shield-item">Empty</div>
+                            <div class="slot-stats" id="shield-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('legs')">
+                            <div class="slot-name">Legs</div>
+                            <div class="slot-item" id="legs-item">Empty</div>
+                            <div class="slot-stats" id="legs-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('gloves')">
+                            <div class="slot-name">Gloves</div>
+                            <div class="slot-item" id="gloves-item">Empty</div>
+                            <div class="slot-stats" id="gloves-stats"></div>
+                        </div>
+                        
+                        <div class="equipment-slot" onclick="selectSlot('boots')">
+                            <div class="slot-name">Boots</div>
+                            <div class="slot-item" id="boots-item">Empty</div>
+                            <div class="slot-stats" id="boots-stats"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-display">
+                    <div class="total-stats">
+                        <div class="total-value" id="totalMagicAttack">+0</div>
+                        <div class="total-label">Magic Attack Bonus</div>
+                    </div>
+                    
+                    <div class="stat-breakdown">
+                        <div class="stat-row">
+                            <span class="stat-name">Magic Defence:</span>
+                            <span class="stat-value" id="magicDefence">+0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-name">Prayer Bonus:</span>
+                            <span class="stat-value" id="prayerBonus">+0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-name">Magic Damage:</span>
+                            <span class="stat-value" id="magicDamage">0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-name">Weight:</span>
+                            <span class="stat-value" id="weight">0 kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-browser">
+                <h3 class="section-title">🛍️ Equipment Browser</h3>
+                
+                <div class="browser-filters">
+                    <select class="filter-select" id="slotFilter">
+                        <option value="all">All Slots</option>
+                        <option value="helmet">Helmet</option>
+                        <option value="amulet">Amulet</option>
+                        <option value="cape">Cape</option>
+                        <option value="weapon">Weapon</option>
+                        <option value="body">Body</option>
+                        <option value="shield">Shield</option>
+                        <option value="legs">Legs</option>
+                        <option value="gloves">Gloves</option>
+                        <option value="boots">Boots</option>
+                    </select>
+                    
+                    <select class="filter-select" id="tierFilter">
+                        <option value="all">All Tiers</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                        <option value="endgame">Endgame</option>
+                    </select>
+                </div>
+                
+                <div class="equipment-grid" id="equipmentGrid">
+                    <!-- Equipment items will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="optimizeGear()">🎯 Auto-Optimize</button>
+                <button class="btn btn-secondary" onclick="clearAll()">🗑️ Clear All</button>
+                <button class="btn btn-secondary" onclick="saveLoadout()">💾 Save Loadout</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const equipment = {
+            helmet: null,
+            amulet: null,
+            cape: null,
+            weapon: null,
+            body: null,
+            shield: null,
+            legs: null,
+            gloves: null,
+            boots: null
+        };
+
+        const equipmentDatabase = [
+            // Helmets
+            { name: 'Mystic Hat', slot: 'helmet', tier: 'intermediate', magicAttack: 6, magicDefence: 3, weight: 0.4 },
+            { name: 'Ahrim\'s Hood', slot: 'helmet', tier: 'advanced', magicAttack: 8, magicDefence: 5, weight: 0.5 },
+            { name: 'Ancestral Hat', slot: 'helmet', tier: 'endgame', magicAttack: 12, magicDefence: 8, magicDamage: 2, weight: 0.3 },
+            
+            // Amulets
+            { name: 'Amulet of Magic', slot: 'amulet', tier: 'beginner', magicAttack: 10, weight: 0.1 },
+            { name: 'Occult Necklace', slot: 'amulet', tier: 'advanced', magicAttack: 12, magicDamage: 10, weight: 0.1 },
+            { name: 'Tormented Bracelet', slot: 'amulet', tier: 'endgame', magicAttack: 15, magicDamage: 5, weight: 0.1 },
+            
+            // Capes
+            { name: 'God Cape', slot: 'cape', tier: 'intermediate', magicAttack: 10, magicDefence: 10, prayer: 3, weight: 0.5 },
+            { name: 'Imbued God Cape', slot: 'cape', tier: 'advanced', magicAttack: 15, magicDefence: 15, prayer: 5, weight: 0.5 },
+            { name: 'Infernal Cape', slot: 'cape', tier: 'endgame', magicAttack: 8, magicDefence: 8, prayer: 2, weight: 0.3 },
+            
+            // Weapons
+            { name: 'Staff of Fire', slot: 'weapon', tier: 'beginner', magicAttack: 8, weight: 1.5 },
+            { name: 'Trident of the Seas', slot: 'weapon', tier: 'intermediate', magicAttack: 15, weight: 2.0 },
+            { name: 'Toxic Trident', slot: 'weapon', tier: 'advanced', magicAttack: 25, weight: 2.0 },
+            { name: 'Harmonised Nightmare Staff', slot: 'weapon', tier: 'endgame', magicAttack: 20, magicDamage: 15, weight: 1.8 },
+            
+            // Body
+            { name: 'Mystic Robe Top', slot: 'body', tier: 'intermediate', magicAttack: 20, magicDefence: 15, weight: 1.8 },
+            { name: 'Ahrim\'s Robetop', slot: 'body', tier: 'advanced', magicAttack: 30, magicDefence: 25, weight: 2.0 },
+            { name: 'Ancestral Robe Top', slot: 'body', tier: 'endgame', magicAttack: 35, magicDefence: 30, magicDamage: 3, weight: 1.5 },
+            
+            // Legs
+            { name: 'Mystic Robe Bottom', slot: 'legs', tier: 'intermediate', magicAttack: 15, magicDefence: 10, weight: 1.2 },
+            { name: 'Ahrim\'s Robeskirt', slot: 'legs', tier: 'advanced', magicAttack: 22, magicDefence: 18, weight: 1.4 },
+            { name: 'Ancestral Robe Bottom', slot: 'legs', tier: 'endgame', magicAttack: 26, magicDefence: 22, magicDamage: 2, weight: 1.0 }
+        ];
+
+        let selectedSlot = null;
+
+        function selectSlot(slot) {
+            selectedSlot = slot;
+            document.getElementById('slotFilter').value = slot;
+            filterEquipment();
+            
+            // Visual feedback
+            document.querySelectorAll('.equipment-slot').forEach(s => s.style.borderColor = 'var(--border-color)');
+            event.target.style.borderColor = 'var(--accent)';
+        }
+
+        function filterEquipment() {
+            const slotFilter = document.getElementById('slotFilter').value;
+            const tierFilter = document.getElementById('tierFilter').value;
+            
+            let filtered = equipmentDatabase.filter(item => {
+                const slotMatch = slotFilter === 'all' || item.slot === slotFilter;
+                const tierMatch = tierFilter === 'all' || item.tier === tierFilter;
+                return slotMatch && tierMatch;
+            });
+
+            renderEquipment(filtered);
+        }
+
+        function renderEquipment(items) {
+            const grid = document.getElementById('equipmentGrid');
+            grid.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'equipment-card';
+                card.onclick = () => equipItem(item);
+
+                const stats = [];
+                if (item.magicAttack) stats.push(`Magic Attack: +${item.magicAttack}`);
+                if (item.magicDefence) stats.push(`Magic Defence: +${item.magicDefence}`);
+                if (item.magicDamage) stats.push(`Magic Damage: +${item.magicDamage}%`);
+                if (item.prayer) stats.push(`Prayer: +${item.prayer}`);
+
+                card.innerHTML = `
+                    <div class="equipment-name">${item.name}</div>
+                    <div class="equipment-type">${item.slot} - ${item.tier}</div>
+                    <div class="equipment-stats">
+                        ${stats.map(stat => `<div class="equipment-stat"><span>${stat}</span></div>`).join('')}
+                        <div class="equipment-stat"><span>Weight: ${item.weight} kg</span></div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function equipItem(item) {
+            equipment[item.slot] = item;
+            
+            // Update slot display
+            document.getElementById(`${item.slot}-item`).textContent = item.name;
+            document.getElementById(`${item.slot}-stats`).textContent = `+${item.magicAttack || 0} Magic`;
+            
+            // Mark slot as filled
+            const slot = document.querySelector(`[onclick="selectSlot('${item.slot}')"]`);
+            slot.classList.add('filled');
+            
+            updateStats();
+        }
+
+        function updateStats() {
+            let totalMagicAttack = 0;
+            let totalMagicDefence = 0;
+            let totalPrayer = 0;
+            let totalMagicDamage = 0;
+            let totalWeight = 0;
+
+            Object.values(equipment).forEach(item => {
+                if (item) {
+                    totalMagicAttack += item.magicAttack || 0;
+                    totalMagicDefence += item.magicDefence || 0;
+                    totalPrayer += item.prayer || 0;
+                    totalMagicDamage += item.magicDamage || 0;
+                    totalWeight += item.weight || 0;
+                }
+            });
+
+            document.getElementById('totalMagicAttack').textContent = `+${totalMagicAttack}`;
+            document.getElementById('magicDefence').textContent = `+${totalMagicDefence}`;
+            document.getElementById('prayerBonus').textContent = `+${totalPrayer}`;
+            document.getElementById('magicDamage').textContent = `${totalMagicDamage}%`;
+            document.getElementById('weight').textContent = `${totalWeight.toFixed(1)} kg`;
+        }
+
+        function optimizeGear() {
+            // Simple optimization: pick best item for each slot
+            const slots = ['helmet', 'amulet', 'cape', 'weapon', 'body', 'shield', 'legs', 'gloves', 'boots'];
+            
+            slots.forEach(slot => {
+                const slotItems = equipmentDatabase.filter(item => item.slot === slot);
+                if (slotItems.length > 0) {
+                    // Pick item with highest magic attack
+                    const bestItem = slotItems.reduce((best, current) => 
+                        (current.magicAttack || 0) > (best.magicAttack || 0) ? current : best
+                    );
+                    equipItem(bestItem);
+                }
+            });
+        }
+
+        function clearAll() {
+            Object.keys(equipment).forEach(slot => {
+                equipment[slot] = null;
+                document.getElementById(`${slot}-item`).textContent = 'Empty';
+                document.getElementById(`${slot}-stats`).textContent = '';
+                
+                const slotElement = document.querySelector(`[onclick="selectSlot('${slot}')"]`);
+                slotElement.classList.remove('filled');
+            });
+            
+            updateStats();
+        }
+
+        function saveLoadout() {
+            const loadout = { ...equipment };
+            const loadoutName = prompt('Enter a name for this loadout:');
+            
+            if (loadoutName) {
+                const savedLoadouts = JSON.parse(localStorage.getItem('mageLoadouts') || '{}');
+                savedLoadouts[loadoutName] = loadout;
+                localStorage.setItem('mageLoadouts', JSON.stringify(savedLoadouts));
+                alert('Loadout saved successfully!');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('slotFilter').addEventListener('change', filterEquipment);
+        document.getElementById('tierFilter').addEventListener('change', filterEquipment);
+
+        // Initialize
+        filterEquipment();
+        updateStats();
+    </script>
+</body>
+</html>

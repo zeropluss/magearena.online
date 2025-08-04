@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSRS Imbued Cape Calculator - Mage Arena 2 Success Rate | MageArena.online</title>
+    <meta name="description" content="Calculate OSRS Mage Arena 2 imbued cape success rates and requirements. Plan your god cape imbuing quest with combat level recommendations and risk analysis.">
+    <meta name="keywords" content="osrs imbued cape calculator, mage arena 2, god cape imbuing, osrs calculator, wilderness quest">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="OSRS Imbued Cape Calculator - Mage Arena 2 Success Rate">
+    <meta property="og:description" content="Calculate success rates and plan your OSRS Mage Arena 2 imbued cape quest.">
+    <meta property="og:url" content="https://magearena.online/tools/imbued-cape-calculator.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/imbued-cape-calculator.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --osrs-gold: #ffb000;
+            --osrs-brown: #8b4513;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--osrs-gold), var(--osrs-brown));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--osrs-gold);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--osrs-gold);
+        }
+
+        .cape-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cape-btn {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cape-btn:hover {
+            border-color: var(--osrs-gold);
+        }
+
+        .cape-btn.active {
+            border-color: var(--osrs-gold);
+            background: rgba(255, 176, 0, 0.1);
+            color: var(--osrs-gold);
+        }
+
+        .results-display {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--osrs-gold);
+            grid-column: 1 / -1;
+        }
+
+        .success-rate {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 0.5rem;
+        }
+
+        .success-label {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--osrs-gold);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .recommendations {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .recommendations-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--osrs-gold);
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .recommendation-icon {
+            font-size: 1.5rem;
+        }
+
+        .recommendation-text {
+            flex: 1;
+        }
+
+        .risk-level {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .risk-low {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .risk-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .risk-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .demon-stats {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .demon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .demon-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .demon-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--osrs-gold);
+        }
+
+        .demon-stat {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .cape-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">🏛️ Imbued Cape Calculator</h1>
+                <p class="tool-description">
+                    Calculate your success rate for OSRS Mage Arena 2 imbued cape quest. 
+                    Analyze combat requirements, demon difficulty, and wilderness survival chances.
+                </p>
+            </div>
+
+            <div class="calculator-grid">
+                <div class="calculator-section">
+                    <h3 class="section-title">⚔️ Character Stats</h3>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Combat Level</label>
+                        <input type="number" class="input-field" id="combatLevel" value="100" min="60" max="126">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Magic Level</label>
+                        <input type="number" class="input-field" id="magicLevel" value="75" min="60" max="99">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Defence Level</label>
+                        <input type="number" class="input-field" id="defenceLevel" value="70" min="1" max="99">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Prayer Level</label>
+                        <input type="number" class="input-field" id="prayerLevel" value="43" min="1" max="99">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Hitpoints Level</label>
+                        <input type="number" class="input-field" id="hitpointsLevel" value="80" min="10" max="99">
+                    </div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3 class="section-title">🎯 Quest Configuration</h3>
+                    
+                    <div class="input-group">
+                        <label class="input-label">God Cape Type</label>
+                        <div class="cape-selector">
+                            <button class="cape-btn active" onclick="selectCape('saradomin')">⚡ Saradomin</button>
+                            <button class="cape-btn" onclick="selectCape('guthix')">🌿 Guthix</button>
+                            <button class="cape-btn" onclick="selectCape('zamorak')">🔥 Zamorak</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Wilderness Experience (1-10)</label>
+                        <input type="number" class="input-field" id="wildernessExp" value="5" min="1" max="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Equipment Quality (1-10)</label>
+                        <input type="number" class="input-field" id="equipmentQuality" value="7" min="1" max="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Food/Supplies (1-10)</label>
+                        <input type="number" class="input-field" id="suppliesLevel" value="8" min="1" max="10">
+                    </div>
+                </div>
+
+                <div class="results-display">
+                    <div class="success-rate" id="successRate">78%</div>
+                    <div class="success-label">Estimated Success Rate</div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="demonDifficulty">Medium</div>
+                            <div class="stat-label">Demon Difficulty</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="survivalChance">85%</div>
+                            <div class="stat-label">Survival Chance</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="timeEstimate">45m</div>
+                            <div class="stat-label">Est. Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="riskLevel">Medium</div>
+                            <div class="stat-label">Risk Level</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3 class="recommendations-title">💡 Personalized Recommendations</h3>
+                <div id="recommendationsList">
+                    <!-- Recommendations will be dynamically generated -->
+                </div>
+            </div>
+
+            <div class="demon-stats">
+                <h3 class="section-title">👹 Demon Boss Statistics</h3>
+                <div class="demon-grid">
+                    <div class="demon-card">
+                        <div class="demon-name">Porazdir</div>
+                        <div class="demon-stat">
+                            <span>Hitpoints:</span>
+                            <span>150</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Magic Level:</span>
+                            <span>130</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Max Hit:</span>
+                            <span>31</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Weakness:</span>
+                            <span>Saradomin Strike</span>
+                        </div>
+                    </div>
+
+                    <div class="demon-card">
+                        <div class="demon-name">Derwen</div>
+                        <div class="demon-stat">
+                            <span>Hitpoints:</span>
+                            <span>150</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Magic Level:</span>
+                            <span>130</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Max Hit:</span>
+                            <span>31</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Weakness:</span>
+                            <span>Claws of Guthix</span>
+                        </div>
+                    </div>
+
+                    <div class="demon-card">
+                        <div class="demon-name">Justiciar</div>
+                        <div class="demon-stat">
+                            <span>Hitpoints:</span>
+                            <span>150</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Magic Level:</span>
+                            <span>130</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Max Hit:</span>
+                            <span>31</span>
+                        </div>
+                        <div class="demon-stat">
+                            <span>Weakness:</span>
+                            <span>Flames of Zamorak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let selectedCape = 'saradomin';
+
+        function selectCape(capeType) {
+            selectedCape = capeType;
+            
+            // Update button states
+            document.querySelectorAll('.cape-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            calculateSuccess();
+        }
+
+        function calculateSuccess() {
+            // Get input values
+            const combatLevel = parseInt(document.getElementById('combatLevel').value) || 100;
+            const magicLevel = parseInt(document.getElementById('magicLevel').value) || 75;
+            const defenceLevel = parseInt(document.getElementById('defenceLevel').value) || 70;
+            const prayerLevel = parseInt(document.getElementById('prayerLevel').value) || 43;
+            const hitpointsLevel = parseInt(document.getElementById('hitpointsLevel').value) || 80;
+            const wildernessExp = parseInt(document.getElementById('wildernessExp').value) || 5;
+            const equipmentQuality = parseInt(document.getElementById('equipmentQuality').value) || 7;
+            const suppliesLevel = parseInt(document.getElementById('suppliesLevel').value) || 8;
+
+            // Calculate success factors
+            const magicFactor = Math.min((magicLevel - 60) / 39, 1); // 0-1 scale
+            const combatFactor = Math.min((combatLevel - 60) / 66, 1); // 0-1 scale
+            const defenceFactor = Math.min(defenceLevel / 99, 1);
+            const prayerFactor = Math.min(prayerLevel / 99, 1);
+            const hpFactor = Math.min(hitpointsLevel / 99, 1);
+            const expFactor = wildernessExp / 10;
+            const equipFactor = equipmentQuality / 10;
+            const supplyFactor = suppliesLevel / 10;
+
+            // Calculate overall success rate
+            const baseSuccess = 0.4; // 40% base
+            const magicBonus = magicFactor * 0.25; // Up to 25% from magic
+            const combatBonus = combatFactor * 0.15; // Up to 15% from combat
+            const survivalBonus = (defenceFactor + prayerFactor + hpFactor) / 3 * 0.1; // Up to 10% from survival stats
+            const experienceBonus = expFactor * 0.1; // Up to 10% from experience
+            const preparationBonus = (equipFactor + supplyFactor) / 2 * 0.1; // Up to 10% from preparation
+
+            const successRate = Math.min(baseSuccess + magicBonus + combatBonus + survivalBonus + experienceBonus + preparationBonus, 0.95);
+            const successPercent = Math.round(successRate * 100);
+
+            // Calculate other metrics
+            const survivalChance = Math.round((defenceFactor + hpFactor + expFactor + supplyFactor) / 4 * 100);
+            const timeEstimate = Math.round(60 - (magicFactor * 20) - (expFactor * 5)); // 30-60 minutes
+            
+            // Determine difficulty and risk
+            let difficulty, riskLevel, riskClass;
+            if (successPercent >= 80) {
+                difficulty = 'Easy';
+                riskLevel = 'Low';
+                riskClass = 'risk-low';
+            } else if (successPercent >= 60) {
+                difficulty = 'Medium';
+                riskLevel = 'Medium';
+                riskClass = 'risk-medium';
+            } else {
+                difficulty = 'Hard';
+                riskLevel = 'High';
+                riskClass = 'risk-high';
+            }
+
+            // Update display
+            document.getElementById('successRate').textContent = successPercent + '%';
+            document.getElementById('demonDifficulty').textContent = difficulty;
+            document.getElementById('survivalChance').textContent = survivalChance + '%';
+            document.getElementById('timeEstimate').textContent = timeEstimate + 'm';
+            document.getElementById('riskLevel').textContent = riskLevel;
+
+            // Update success rate color
+            const successElement = document.getElementById('successRate');
+            if (successPercent >= 80) {
+                successElement.style.color = 'var(--success)';
+            } else if (successPercent >= 60) {
+                successElement.style.color = 'var(--warning)';
+            } else {
+                successElement.style.color = 'var(--danger)';
+            }
+
+            generateRecommendations(successPercent, magicLevel, combatLevel, wildernessExp, equipmentQuality, suppliesLevel);
+        }
+
+        function generateRecommendations(successRate, magic, combat, experience, equipment, supplies) {
+            const recommendations = [];
+
+            if (magic < 80) {
+                recommendations.push({
+                    icon: '📚',
+                    text: `Train Magic to 80+ for better spell accuracy (currently ${magic})`,
+                    priority: 'high'
+                });
+            }
+
+            if (combat < 90) {
+                recommendations.push({
+                    icon: '⚔️',
+                    text: `Consider training combat to 90+ for better survival (currently ${combat})`,
+                    priority: 'medium'
+                });
+            }
+
+            if (experience < 7) {
+                recommendations.push({
+                    icon: '🗺️',
+                    text: 'Practice in Wilderness with less valuable items first',
+                    priority: 'high'
+                });
+            }
+
+            if (equipment < 8) {
+                recommendations.push({
+                    icon: '🛡️',
+                    text: 'Upgrade equipment: mystic robes, god cape, staff of the dead',
+                    priority: 'medium'
+                });
+            }
+
+            if (supplies < 8) {
+                recommendations.push({
+                    icon: '🍖',
+                    text: 'Bring more food and prayer potions (20+ of each)',
+                    priority: 'high'
+                });
+            }
+
+            if (successRate < 70) {
+                recommendations.push({
+                    icon: '⚠️',
+                    text: 'Consider waiting until better prepared - high failure risk',
+                    priority: 'high'
+                });
+            }
+
+            recommendations.push({
+                icon: '🕐',
+                text: 'Quest during off-peak hours for lower PKer activity',
+                priority: 'medium'
+            });
+
+            recommendations.push({
+                icon: '📍',
+                text: 'Use the Wilderness Heatmap to avoid dangerous areas',
+                priority: 'medium'
+            });
+
+            // Render recommendations
+            const container = document.getElementById('recommendationsList');
+            container.innerHTML = '';
+
+            recommendations.forEach(rec => {
+                const item = document.createElement('div');
+                item.className = 'recommendation-item';
+                
+                const priorityClass = rec.priority === 'high' ? 'risk-high' : 'risk-medium';
+                
+                item.innerHTML = `
+                    <span class="recommendation-icon">${rec.icon}</span>
+                    <span class="recommendation-text">${rec.text}</span>
+                    <span class="risk-level ${priorityClass}">${rec.priority.toUpperCase()}</span>
+                `;
+                
+                container.appendChild(item);
+            });
+        }
+
+        // Add event listeners
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', calculateSuccess);
+        });
+
+        // Initialize
+        calculateSuccess();
+    </script>
+</body>
+</html>

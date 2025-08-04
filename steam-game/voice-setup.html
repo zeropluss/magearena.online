@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Mage Arena Voice Setup Guide | MageArena.online</title>
+    <meta name="description" content="Complete voice setup guide for Steam Mage Arena. Configure microphone, optimize voice recognition, and master spell casting with our detailed tutorial.">
+    <meta name="keywords" content="steam mage arena voice setup, microphone configuration, voice recognition, spell casting">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Steam Mage Arena Voice Setup Guide">
+    <meta property="og:description" content="Master voice spell casting with our comprehensive voice setup guide.">
+    <meta property="og:url" content="https://magearena.online/steam-game/voice-setup.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/steam-game/voice-setup.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .guide-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step-item {
+            counter-increment: step-counter;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .step-item::before {
+            content: counter(step-counter);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .settings-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .settings-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .warning-title {
+            color: var(--warning);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tip-title {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .troubleshooting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .troubleshooting-item {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .problem {
+            font-weight: 600;
+            color: var(--danger);
+            margin-bottom: 0.75rem;
+        }
+
+        .solution {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .guide-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link active">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> > <a href="/steam-game.html">Steam Game</a> > Voice Setup Guide
+            </div>
+
+            <div class="page-header">
+                <h1 class="page-title">🎤 Voice Setup Guide</h1>
+                <p class="page-description">
+                    Master voice spell casting in Steam Mage Arena with our comprehensive setup guide. 
+                    Configure your microphone, optimize recognition, and cast spells like a pro.
+                </p>
+            </div>
+
+            <div class="guide-section">
+                <h2 class="section-title">🔧 Initial Setup</h2>
+                
+                <ol class="step-list">
+                    <li class="step-item">
+                        <div class="step-title">Check Microphone Hardware</div>
+                        <div class="step-description">
+                            Ensure your microphone is properly connected and functioning. Test it with Windows Voice Recorder or another application.
+                        </div>
+                        <div class="tip-box">
+                            <div class="tip-title">💡 Pro Tip</div>
+                            Use a dedicated gaming headset or USB microphone for best results. Built-in laptop mics often have poor quality.
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-title">Configure Windows Audio Settings</div>
+                        <div class="step-description">
+                            Right-click the speaker icon in your system tray and select "Recording devices".
+                        </div>
+                        <div class="settings-box">
+                            <div class="settings-title">Recommended Settings:</div>
+                            <ul>
+                                <li>Set microphone as default device</li>
+                                <li>Microphone level: 70-80%</li>
+                                <li>Microphone boost: +10dB to +20dB</li>
+                                <li>Disable noise suppression and echo cancellation</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-title">Launch Steam Mage Arena</div>
+                        <div class="step-description">
+                            Start the game and navigate to Settings > Audio > Voice Recognition.
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-title">Run Voice Calibration</div>
+                        <div class="step-description">
+                            Complete the in-game voice calibration wizard. This teaches the game to recognize your voice patterns.
+                        </div>
+                        <div class="warning-box">
+                            <div class="warning-title">⚠️ Important</div>
+                            Calibrate in the same environment where you'll be playing. Background noise affects recognition accuracy.
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="guide-section">
+                <h2 class="section-title">⚙️ Advanced Configuration</h2>
+                
+                <ol class="step-list">
+                    <li class="step-item">
+                        <div class="step-title">Adjust Sensitivity Settings</div>
+                        <div class="step-description">
+                            Fine-tune voice activation threshold and recognition sensitivity.
+                        </div>
+                        <div class="settings-box">
+                            <div class="settings-title">Optimal Settings:</div>
+                            <ul>
+                                <li>Voice Activation Threshold: 15-25%</li>
+                                <li>Recognition Sensitivity: 75-85%</li>
+                                <li>Timeout Duration: 3-5 seconds</li>
+                                <li>Retry Attempts: 2-3 times</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-title">Configure Spell Keywords</div>
+                        <div class="step-description">
+                            Customize spell trigger words for better recognition. Some players find alternative pronunciations work better.
+                        </div>
+                        <div class="tip-box">
+                            <div class="tip-title">💡 Alternative Pronunciations</div>
+                            <ul>
+                                <li>FIREBALL → "FIRE BALL" or "FYRE BALL"</li>
+                                <li>ICE SHARD → "ICE SHARP" or "EYES SHARD"</li>
+                                <li>LIGHTNING → "LIGHT NING" or "LIGHTING"</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-title">Set Up Push-to-Talk (Optional)</div>
+                        <div class="step-description">
+                            For noisy environments, configure a push-to-talk key to avoid accidental spell casting.
+                        </div>
+                        <div class="settings-box">
+                            <div class="settings-title">Recommended Keys:</div>
+                            <ul>
+                                <li>Mouse Button 4 or 5 (side buttons)</li>
+                                <li>Left Alt or Right Alt</li>
+                                <li>Space bar (if not used for other actions)</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="guide-section">
+                <h2 class="section-title">🎯 Optimization Tips</h2>
+                
+                <div class="troubleshooting-grid">
+                    <div class="troubleshooting-item">
+                        <div class="tip-title">🗣️ Speaking Technique</div>
+                        <ul>
+                            <li>Speak clearly and at moderate pace</li>
+                            <li>Maintain consistent volume</li>
+                            <li>Pause briefly between words</li>
+                            <li>Face the microphone directly</li>
+                        </ul>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <div class="tip-title">🌍 Environment Setup</div>
+                        <ul>
+                            <li>Use in quiet room when possible</li>
+                            <li>Close windows to reduce outside noise</li>
+                            <li>Turn off fans or air conditioning</li>
+                            <li>Use carpets/curtains to reduce echo</li>
+                        </ul>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <div class="tip-title">🎧 Hardware Optimization</div>
+                        <ul>
+                            <li>Position mic 2-3 inches from mouth</li>
+                            <li>Use pop filter if available</li>
+                            <li>Keep mic away from speakers</li>
+                            <li>Use USB headset for best quality</li>
+                        </ul>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <div class="tip-title">⚡ Performance Tips</div>
+                        <ul>
+                            <li>Close unnecessary background apps</li>
+                            <li>Update audio drivers regularly</li>
+                            <li>Restart game after major changes</li>
+                            <li>Practice in training mode first</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-section">
+                <h2 class="section-title">🔧 Troubleshooting</h2>
+                
+                <div class="troubleshooting-grid">
+                    <div class="troubleshooting-item">
+                        <div class="problem">❌ Game doesn't recognize voice</div>
+                        <div class="solution">
+                            <ul>
+                                <li>Re-run voice calibration</li>
+                                <li>Check microphone is set as default</li>
+                                <li>Increase microphone volume</li>
+                                <li>Try alternative spell pronunciations</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <div class="problem">❌ Spells cast accidentally</div>
+                        <div class="solution">
+                            <ul>
+                                <li>Increase voice activation threshold</li>
+                                <li>Enable push-to-talk mode</li>
+                                <li>Reduce microphone sensitivity</li>
+                                <li>Move away from other players</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <div class="problem">❌ Poor recognition accuracy</div>
+                        <div class="solution">
+                            <ul>
+                                <li>Speak more slowly and clearly</li>
+                                <li>Reduce background noise</li>
+                                <li>Adjust recognition sensitivity</li>
+                                <li>Use custom spell keywords</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="troubleshooting-item">
+                        <div class="problem">❌ Audio lag or delay</div>
+                        <div class="solution">
+                            <ul>
+                                <li>Close other audio applications</li>
+                                <li>Update audio drivers</li>
+                                <li>Reduce game audio quality</li>
+                                <li>Check for Windows updates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-section">
+                <h2 class="section-title">✅ Testing Your Setup</h2>
+                
+                <div class="tip-box">
+                    <div class="tip-title">🎯 Quick Test Procedure</div>
+                    <ol>
+                        <li>Enter training mode</li>
+                        <li>Try casting each spell 5 times</li>
+                        <li>Aim for 80%+ success rate</li>
+                        <li>Adjust settings if needed</li>
+                        <li>Test in different noise conditions</li>
+                    </ol>
+                </div>
+
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    Once you achieve consistent spell casting in training mode, you're ready for real combat! 
+                    Remember that voice recognition improves with practice as the game learns your speech patterns.
+                </p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPS Calculator - Damage Per Second Analysis | MageArena.online</title>
+    <meta name="description" content="Calculate damage per second for Steam Mage Arena spells. Compare different builds, spells, and equipment setups for optimal magical combat performance.">
+    <meta name="keywords" content="dps calculator, damage per second, steam mage arena, spell damage, combat analysis">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="DPS Calculator - Damage Per Second Analysis">
+    <meta property="og:description" content="Calculate and optimize damage per second for Steam Mage Arena spells and builds.">
+    <meta property="og:url" content="https://magearena.online/tools/dps-calculator.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/dps-calculator.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .spell-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .spell-btn {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .spell-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .spell-btn.active {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .results-display {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--success);
+        }
+
+        .dps-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 0.5rem;
+        }
+
+        .dps-label {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .comparison-table {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--bg-primary);
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .table tr:hover {
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .dps-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">⚡ DPS Calculator</h1>
+                <p class="tool-description">
+                    Calculate damage per second for Steam Mage Arena spells. Compare different builds, 
+                    equipment setups, and spell combinations for maximum combat effectiveness.
+                </p>
+            </div>
+
+            <div class="calculator-grid">
+                <div class="calculator-section">
+                    <h3 class="section-title">🎯 Spell Selection</h3>
+                    
+                    <div class="spell-selector">
+                        <button class="spell-btn active" onclick="selectSpell('fireball')">🔥 FIREBALL</button>
+                        <button class="spell-btn" onclick="selectSpell('iceshard')">❄️ ICE SHARD</button>
+                        <button class="spell-btn" onclick="selectSpell('lightning')">⚡ LIGHTNING</button>
+                        <button class="spell-btn" onclick="selectSpell('missile')">🚀 MISSILE</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Base Spell Damage</label>
+                        <input type="number" class="input-field" id="baseDamage" value="100" min="1" max="500">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Cast Time (seconds)</label>
+                        <input type="number" class="input-field" id="castTime" value="2.0" min="0.1" max="10" step="0.1">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Critical Hit Chance (%)</label>
+                        <input type="number" class="input-field" id="critChance" value="15" min="0" max="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Critical Hit Multiplier</label>
+                        <input type="number" class="input-field" id="critMultiplier" value="2.0" min="1" max="5" step="0.1">
+                    </div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3 class="section-title">📊 Character Stats</h3>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Intelligence</label>
+                        <input type="number" class="input-field" id="intelligence" value="20" min="5" max="25">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Wisdom</label>
+                        <input type="number" class="input-field" id="wisdom" value="15" min="5" max="25">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Spell Power Bonus (%)</label>
+                        <input type="number" class="input-field" id="spellPower" value="25" min="0" max="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Cast Speed Bonus (%)</label>
+                        <input type="number" class="input-field" id="castSpeed" value="10" min="0" max="50">
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-display">
+                <div class="dps-value" id="dpsValue">156.0</div>
+                <div class="dps-label">Damage Per Second</div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="avgDamage">125</div>
+                        <div class="stat-label">Avg Damage</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="actualCastTime">1.8</div>
+                        <div class="stat-label">Cast Time (s)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="spellsPerMinute">33</div>
+                        <div class="stat-label">Spells/Min</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="damagePerMinute">4125</div>
+                        <div class="stat-label">Damage/Min</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-table">
+                <h3 class="section-title">📈 Spell Comparison</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Spell</th>
+                            <th>Base Damage</th>
+                            <th>Cast Time</th>
+                            <th>DPS</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTable">
+                        <tr>
+                            <td>🔥 FIREBALL</td>
+                            <td>100</td>
+                            <td>2.0s</td>
+                            <td>156.0</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>❄️ ICE SHARD</td>
+                            <td>80</td>
+                            <td>1.5s</td>
+                            <td>140.8</td>
+                            <td>⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>⚡ LIGHTNING</td>
+                            <td>120</td>
+                            <td>2.5s</td>
+                            <td>158.4</td>
+                            <td>⭐⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td>🚀 MISSILE</td>
+                            <td>60</td>
+                            <td>1.0s</td>
+                            <td>124.8</td>
+                            <td>⭐⭐⭐</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const spellData = {
+            fireball: { damage: 100, castTime: 2.0, name: '🔥 FIREBALL' },
+            iceshard: { damage: 80, castTime: 1.5, name: '❄️ ICE SHARD' },
+            lightning: { damage: 120, castTime: 2.5, name: '⚡ LIGHTNING' },
+            missile: { damage: 60, castTime: 1.0, name: '🚀 MISSILE' }
+        };
+
+        let currentSpell = 'fireball';
+
+        function selectSpell(spellType) {
+            currentSpell = spellType;
+            
+            // Update button states
+            document.querySelectorAll('.spell-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update input values
+            const spell = spellData[spellType];
+            document.getElementById('baseDamage').value = spell.damage;
+            document.getElementById('castTime').value = spell.castTime;
+            
+            calculateDPS();
+        }
+
+        function calculateDPS() {
+            // Get input values
+            const baseDamage = parseFloat(document.getElementById('baseDamage').value) || 100;
+            const castTime = parseFloat(document.getElementById('castTime').value) || 2.0;
+            const critChance = parseFloat(document.getElementById('critChance').value) || 15;
+            const critMultiplier = parseFloat(document.getElementById('critMultiplier').value) || 2.0;
+            const intelligence = parseFloat(document.getElementById('intelligence').value) || 20;
+            const wisdom = parseFloat(document.getElementById('wisdom').value) || 15;
+            const spellPower = parseFloat(document.getElementById('spellPower').value) || 25;
+            const castSpeedBonus = parseFloat(document.getElementById('castSpeed').value) || 10;
+
+            // Calculate damage modifiers
+            const intBonus = 1 + (intelligence - 10) * 0.03; // 3% per point above 10
+            const wisBonus = 1 + (wisdom - 10) * 0.02; // 2% per point above 10
+            const spellPowerMultiplier = 1 + (spellPower / 100);
+            
+            // Calculate final damage
+            const finalBaseDamage = baseDamage * intBonus * wisBonus * spellPowerMultiplier;
+            const critDamage = finalBaseDamage * critMultiplier;
+            const avgDamage = finalBaseDamage * (1 - critChance/100) + critDamage * (critChance/100);
+            
+            // Calculate cast time with speed bonus
+            const actualCastTime = castTime * (1 - castSpeedBonus/100);
+            
+            // Calculate DPS
+            const dps = avgDamage / actualCastTime;
+            const spellsPerMinute = Math.round(60 / actualCastTime);
+            const damagePerMinute = Math.round(avgDamage * spellsPerMinute);
+
+            // Update display
+            document.getElementById('dpsValue').textContent = dps.toFixed(1);
+            document.getElementById('avgDamage').textContent = Math.round(avgDamage);
+            document.getElementById('actualCastTime').textContent = actualCastTime.toFixed(1);
+            document.getElementById('spellsPerMinute').textContent = spellsPerMinute;
+            document.getElementById('damagePerMinute').textContent = damagePerMinute;
+
+            updateComparisonTable();
+        }
+
+        function updateComparisonTable() {
+            const intelligence = parseFloat(document.getElementById('intelligence').value) || 20;
+            const wisdom = parseFloat(document.getElementById('wisdom').value) || 15;
+            const spellPower = parseFloat(document.getElementById('spellPower').value) || 25;
+            const castSpeedBonus = parseFloat(document.getElementById('castSpeed').value) || 10;
+            const critChance = parseFloat(document.getElementById('critChance').value) || 15;
+            const critMultiplier = parseFloat(document.getElementById('critMultiplier').value) || 2.0;
+
+            const tbody = document.getElementById('comparisonTable');
+            tbody.innerHTML = '';
+
+            Object.keys(spellData).forEach(spellKey => {
+                const spell = spellData[spellKey];
+                
+                // Calculate DPS for this spell
+                const intBonus = 1 + (intelligence - 10) * 0.03;
+                const wisBonus = 1 + (wisdom - 10) * 0.02;
+                const spellPowerMultiplier = 1 + (spellPower / 100);
+                const finalBaseDamage = spell.damage * intBonus * wisBonus * spellPowerMultiplier;
+                const critDamage = finalBaseDamage * critMultiplier;
+                const avgDamage = finalBaseDamage * (1 - critChance/100) + critDamage * (critChance/100);
+                const actualCastTime = spell.castTime * (1 - castSpeedBonus/100);
+                const dps = avgDamage / actualCastTime;
+
+                // Determine rating
+                let rating = '⭐';
+                if (dps > 150) rating = '⭐⭐⭐⭐⭐';
+                else if (dps > 140) rating = '⭐⭐⭐⭐';
+                else if (dps > 120) rating = '⭐⭐⭐';
+                else if (dps > 100) rating = '⭐⭐';
+
+                const row = `
+                    <tr>
+                        <td>${spell.name}</td>
+                        <td>${spell.damage}</td>
+                        <td>${actualCastTime.toFixed(1)}s</td>
+                        <td>${dps.toFixed(1)}</td>
+                        <td>${rating}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Add event listeners
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', calculateDPS);
+        });
+
+        // Initialize
+        calculateDPS();
+    </script>
+</body>
+</html>

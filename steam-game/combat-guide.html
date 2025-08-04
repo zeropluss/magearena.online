@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Mage Arena Combat Guide - Master Magical Combat | MageArena.online</title>
+    <meta name="description" content="Master magical combat in Steam Mage Arena. Learn spell combinations, combat tactics, positioning strategies, and advanced techniques for PvE and PvP.">
+    <meta name="keywords" content="steam mage arena combat guide, magical combat, spell tactics, pvp strategy, pve guide">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Steam Mage Arena Combat Guide - Master Magical Combat">
+    <meta property="og:description" content="Master magical combat with our comprehensive combat tactics and strategy guide.">
+    <meta property="og:url" content="https://magearena.online/steam-game/combat-guide.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/steam-game/combat-guide.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --fire: #ff6b35;
+            --ice: #4fc3f7;
+            --lightning: #ffd700;
+            --arcane: #9c27b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .combat-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spell-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .spell-card {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .spell-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .spell-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .fire { color: var(--fire); }
+        .ice { color: var(--ice); }
+        .lightning { color: var(--lightning); }
+        .arcane { color: var(--arcane); }
+
+        .spell-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+        }
+
+        .spell-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .combo-section {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .combo-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .combo-sequence {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .combo-spell {
+            background: var(--bg-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+
+        .combo-arrow {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .tactics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .tactic-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .tactic-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tactic-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .tactic-tips {
+            list-style: none;
+            font-size: 0.875rem;
+        }
+
+        .tactic-tips li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .tactic-tips li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        .difficulty-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .difficulty-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .difficulty-hard {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .spell-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .combo-sequence {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .combo-arrow {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link active">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> > <a href="/steam-game.html">Steam Game</a> > Combat Guide
+            </div>
+
+            <div class="page-header">
+                <h1 class="page-title">⚔️ Combat Guide</h1>
+                <p class="page-description">
+                    Master the art of magical combat in Steam Mage Arena. Learn spell mechanics, 
+                    combat tactics, and advanced strategies for both PvE and PvP encounters.
+                </p>
+            </div>
+
+            <div class="combat-section">
+                <h2 class="section-title">🔥 Core Spells Overview</h2>
+                
+                <div class="spell-grid">
+                    <div class="spell-card">
+                        <div class="spell-name fire">🔥 FIREBALL</div>
+                        <div class="spell-stats">
+                            <div class="stat-item">
+                                <span>Damage:</span>
+                                <span>High</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Cast Time:</span>
+                                <span>2.0s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Mana Cost:</span>
+                                <span>25</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Range:</span>
+                                <span>Long</span>
+                            </div>
+                        </div>
+                        <div class="spell-description">
+                            High-damage projectile with area effect. Excellent for single targets and groups. 
+                            Burns enemies over time for additional damage.
+                        </div>
+                    </div>
+
+                    <div class="spell-card">
+                        <div class="spell-name ice">❄️ ICE SHARD</div>
+                        <div class="spell-stats">
+                            <div class="stat-item">
+                                <span>Damage:</span>
+                                <span>Medium</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Cast Time:</span>
+                                <span>1.5s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Mana Cost:</span>
+                                <span>20</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Range:</span>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                        <div class="spell-description">
+                            Fast-casting projectile that slows enemies. Perfect for kiting and controlling 
+                            enemy movement. Can freeze enemies when critically hit.
+                        </div>
+                    </div>
+
+                    <div class="spell-card">
+                        <div class="spell-name lightning">⚡ LIGHTNING BOLT</div>
+                        <div class="spell-stats">
+                            <div class="stat-item">
+                                <span>Damage:</span>
+                                <span>Very High</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Cast Time:</span>
+                                <span>2.5s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Mana Cost:</span>
+                                <span>35</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Range:</span>
+                                <span>Long</span>
+                            </div>
+                        </div>
+                        <div class="spell-description">
+                            Instant-hit spell with highest single-target damage. Can chain to nearby enemies. 
+                            High critical hit chance but expensive mana cost.
+                        </div>
+                    </div>
+
+                    <div class="spell-card">
+                        <div class="spell-name arcane">🔮 MAGIC MISSILE</div>
+                        <div class="spell-stats">
+                            <div class="stat-item">
+                                <span>Damage:</span>
+                                <span>Low</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Cast Time:</span>
+                                <span>1.0s</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Mana Cost:</span>
+                                <span>15</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Range:</span>
+                                <span>Long</span>
+                            </div>
+                        </div>
+                        <div class="spell-description">
+                            Auto-targeting spell that never misses. Low damage but extremely reliable. 
+                            Perfect for finishing off low-health enemies or consistent DPS.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="combat-section">
+                <h2 class="section-title">🎯 Spell Combinations</h2>
+                
+                <div class="combo-section">
+                    <div class="combo-title">🔥 Burst Damage Combo <span class="difficulty-indicator difficulty-medium">Medium</span></div>
+                    <div class="combo-sequence">
+                        <span class="combo-spell lightning">LIGHTNING BOLT</span>
+                        <span class="combo-arrow">→</span>
+                        <span class="combo-spell fire">FIREBALL</span>
+                        <span class="combo-arrow">→</span>
+                        <span class="combo-spell arcane">MAGIC MISSILE</span>
+                    </div>
+                    <p>Massive damage combo for eliminating high-priority targets. Start with Lightning for instant damage, follow with Fireball for area effect, finish with Magic Missile to guarantee the kill.</p>
+                </div>
+
+                <div class="combo-section">
+                    <div class="combo-title">❄️ Control Combo <span class="difficulty-indicator difficulty-easy">Easy</span></div>
+                    <div class="combo-sequence">
+                        <span class="combo-spell ice">ICE SHARD</span>
+                        <span class="combo-arrow">→</span>
+                        <span class="combo-spell ice">ICE SHARD</span>
+                        <span class="combo-arrow">→</span>
+                        <span class="combo-spell fire">FIREBALL</span>
+                    </div>
+                    <p>Crowd control focused combo. Double Ice Shard slows and potentially freezes enemies, then Fireball for high damage while they're immobilized.</p>
+                </div>
+
+                <div class="combo-section">
+                    <div class="combo-title">⚡ Chain Lightning Combo <span class="difficulty-indicator difficulty-hard">Hard</span></div>
+                    <div class="combo-sequence">
+                        <span class="combo-spell lightning">LIGHTNING BOLT</span>
+                        <span class="combo-arrow">→</span>
+                        <span class="combo-spell lightning">LIGHTNING BOLT</span>
+                        <span class="combo-arrow">→</span>
+                        <span class="combo-spell lightning">LIGHTNING BOLT</span>
+                    </div>
+                    <p>Advanced combo requiring perfect timing and mana management. Triple Lightning creates devastating chain reactions that can wipe entire enemy groups.</p>
+                </div>
+            </div>
+
+            <div class="combat-section">
+                <h2 class="section-title">🛡️ Combat Tactics</h2>
+                
+                <div class="tactics-grid">
+                    <div class="tactic-card">
+                        <div class="tactic-title">🏃 Kiting & Positioning</div>
+                        <div class="tactic-description">
+                            Maintain distance while dealing damage. Essential for survival against melee enemies.
+                        </div>
+                        <ul class="tactic-tips">
+                            <li>Always keep moving between casts</li>
+                            <li>Use Ice Shard to slow pursuing enemies</li>
+                            <li>Position near cover for quick escapes</li>
+                            <li>Learn enemy attack patterns and ranges</li>
+                        </ul>
+                    </div>
+
+                    <div class="tactic-card">
+                        <div class="tactic-title">⚡ Mana Management</div>
+                        <div class="tactic-description">
+                            Efficient mana usage determines your combat effectiveness and survival.
+                        </div>
+                        <ul class="tactic-tips">
+                            <li>Start fights with high-cost spells</li>
+                            <li>Use Magic Missile when mana is low</li>
+                            <li>Carry mana potions for extended fights</li>
+                            <li>Learn to estimate mana costs by heart</li>
+                        </ul>
+                    </div>
+
+                    <div class="tactic-card">
+                        <div class="tactic-title">🎯 Target Prioritization</div>
+                        <div class="tactic-description">
+                            Choosing the right targets can turn the tide of battle in your favor.
+                        </div>
+                        <ul class="tactic-tips">
+                            <li>Eliminate ranged enemies first</li>
+                            <li>Focus on healers and support units</li>
+                            <li>Use area spells on grouped enemies</li>
+                            <li>Finish low-health targets quickly</li>
+                        </ul>
+                    </div>
+
+                    <div class="tactic-card">
+                        <div class="tactic-title">🔄 Spell Rotation</div>
+                        <div class="tactic-description">
+                            Optimize your spell sequence for maximum damage and efficiency.
+                        </div>
+                        <ul class="tactic-tips">
+                            <li>Alternate between high and low mana spells</li>
+                            <li>Use instant spells to interrupt enemies</li>
+                            <li>Save burst combos for critical moments</li>
+                            <li>Practice smooth transitions between spells</li>
+                        </ul>
+                    </div>
+
+                    <div class="tactic-card">
+                        <div class="tactic-title">🛡️ Defensive Techniques</div>
+                        <div class="tactic-description">
+                            Staying alive is just as important as dealing damage in combat.
+                        </div>
+                        <ul class="tactic-tips">
+                            <li>Use environment for cover and concealment</li>
+                            <li>Keep health potions easily accessible</li>
+                            <li>Learn to dodge roll effectively</li>
+                            <li>Retreat when overwhelmed</li>
+                        </ul>
+                    </div>
+
+                    <div class="tactic-card">
+                        <div class="tactic-title">👥 Group Combat</div>
+                        <div class="tactic-description">
+                            Coordinate with allies for devastating combined attacks.
+                        </div>
+                        <ul class="tactic-tips">
+                            <li>Communicate spell cooldowns with team</li>
+                            <li>Coordinate area-of-effect spells</li>
+                            <li>Protect allies with control spells</li>
+                            <li>Share mana potions when needed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="combat-section">
+                <h2 class="section-title">🏆 Advanced Strategies</h2>
+                
+                <div class="tactic-card">
+                    <div class="tactic-title">🎭 Spell Feinting</div>
+                    <div class="tactic-description">
+                        Advanced technique where you start casting one spell but cancel into another to confuse opponents.
+                    </div>
+                    <ul class="tactic-tips">
+                        <li>Start Lightning Bolt cast, cancel into Ice Shard</li>
+                        <li>Fake Fireball to make enemies dodge, then hit with Magic Missile</li>
+                        <li>Use movement to sell the feint convincingly</li>
+                        <li>Practice timing to avoid wasted mana</li>
+                    </ul>
+                </div>
+
+                <div class="tactic-card">
+                    <div class="tactic-title">🌪️ Spell Weaving</div>
+                    <div class="tactic-description">
+                        Seamlessly chain spells together with minimal gaps for maximum DPS output.
+                    </div>
+                    <ul class="tactic-tips">
+                        <li>Queue next spell before current one finishes</li>
+                        <li>Use movement to reduce apparent cast times</li>
+                        <li>Master animation canceling techniques</li>
+                        <li>Practice muscle memory for spell sequences</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

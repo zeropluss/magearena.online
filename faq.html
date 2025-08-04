@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions - MageArena.online</title>
+    <meta name="description" content="Find answers to common questions about Steam Mage Arena voice spells, OSRS god capes, and using MageArena.online guides and tools.">
+    <meta name="keywords" content="mage arena faq, voice spell help, god cape questions, mage arena guide help">
+    <meta name="author" content="MageArena.online">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/faq.html">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-white: #ffffff;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            background: var(--gradient-primary);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .main-content {
+            padding: 4rem 0;
+        }
+
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .faq-icon {
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .search-box {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="page-title">Frequently Asked Questions</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Search Box -->
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search FAQs..." 
+                       onkeyup="searchFAQs(this.value)">
+            </div>
+
+            <!-- Steam Game FAQs -->
+            <section class="faq-section">
+                <h2 class="section-title">🎮 Steam Mage Arena</h2>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do I pronounce FIREBALL correctly?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>FIREBALL should be pronounced as "FIRE-ball" with emphasis on the first syllable. Speak clearly and forcefully, avoiding mumbling or speaking too quickly. Practice in a quiet environment first, and make sure your microphone is properly calibrated.</p>
+                        <p>Common mistakes include rushing through the word or not emphasizing "FIRE" enough. Take a slight pause between "FIRE" and "ball" for better recognition.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Why isn't my voice recognition working?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Voice recognition issues can be caused by several factors:</p>
+                        <p>1. Microphone settings: Ensure your microphone is set as the default device and volume levels are appropriate.<br>
+                        2. Background noise: Find a quiet environment for better recognition.<br>
+                        3. Pronunciation: Practice clear, confident pronunciation of each spell.<br>
+                        4. Game settings: Check in-game voice recognition sensitivity settings.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What's the best mage build for beginners?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>For beginners, we recommend the Fire Mage build focusing on Intelligence and FIREBALL mastery. It offers high damage output with straightforward mechanics.</p>
+                        <p>Start with maxing Intelligence, then invest in Constitution for survivability. Focus on learning FIREBALL pronunciation first before moving to more complex spells.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OSRS FAQs -->
+            <section class="faq-section">
+                <h2 class="section-title">🏰 OSRS Mage Arena</h2>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do I get to the Mage Arena?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The Mage Arena is located in level 53-56 Wilderness. You can get there by:</p>
+                        <p>1. Walking north from Edgeville through the Wilderness<br>
+                        2. Using the Mage Arena teleport (requires completion of Mage Arena I)<br>
+                        3. Using the Wilderness lever in Ardougne or Edgeville (teleports to level 53 Wilderness)</p>
+                        <p>Always bring minimal valuable items as you're entering the Wilderness!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Which god cape should I choose?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>All god capes provide identical stats (+10 Magic Attack, +10 Magic Defence, +3 Prayer), so the choice is mainly aesthetic and depends on which god spell you prefer:</p>
+                        <p>• Saradomin Cape: Saradomin Strike (balanced damage)<br>
+                        • Guthix Cape: Claws of Guthix (nature-themed)<br>
+                        • Zamorak Cape: Flames of Zamorak (fire-themed)</p>
+                        <p>Choose based on your preferred combat style or personal preference!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Is Mage Arena 2 worth doing?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Mage Arena 2 provides significant benefits:</p>
+                        <p>• Imbued god cape: +2% magic damage bonus and +5 Prayer bonus<br>
+                        • Unlimited god spell runes: No longer need to bring runes for god spells<br>
+                        • Prestige: Shows dedication to magical combat mastery</p>
+                        <p>The quest is challenging but the rewards make it worthwhile for serious mages.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- General FAQs -->
+            <section class="faq-section">
+                <h2 class="section-title">❓ General Questions</h2>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Is MageArena.online free to use?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! All our guides, tools, and resources are completely free. Our mission is to help players master Mage Arena without any barriers.</p>
+                        <p>We believe knowledge should be freely shared to help the entire gaming community improve.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How often are guides updated?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We update our guides regularly to reflect game changes, patches, and meta developments. Major updates typically occur within 24-48 hours of significant game changes.</p>
+                        <p>Community feedback also drives updates - if you notice outdated information, please let us know!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Can I contribute to the guides?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! We welcome community contributions. You can:</p>
+                        <p>• Submit corrections or improvements via our contact form<br>
+                        • Share new strategies or discoveries<br>
+                        • Suggest new tools or features<br>
+                        • Report bugs or issues</p>
+                        <p>The best contributions are credited in our guides!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            faqItem.classList.toggle('active');
+        }
+
+        function searchFAQs(searchTerm) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const searchLower = searchTerm.toLowerCase();
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchLower) || answer.includes(searchLower)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        }
+
+        // Auto-expand FAQ if URL has hash
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.location.hash) {
+                const targetId = window.location.hash.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement && targetElement.classList.contains('faq-item')) {
+                    targetElement.classList.add('active');
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

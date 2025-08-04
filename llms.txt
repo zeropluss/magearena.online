@@ -1,0 +1,40 @@
+# MageArena.online
+
+> MageArena.online is the ultimate gaming resource hub for Mage Arena content across both OSRS (Old School RuneScape) and Steam platforms. We provide comprehensive guides, interactive tools, and strategic resources for magic-focused gameplay, helping players master spellcasting, optimize equipment builds, and navigate challenging PvP and PvM content.
+
+MageArena.online serves as a specialized gaming portal focusing exclusively on magical combat systems, spell mechanics, and mage-oriented strategies. Our platform bridges the gap between OSRS classic gameplay and modern Steam gaming, offering both traditional MMO guidance and contemporary voice-activated spell casting tutorials.
+
+## Core Gaming Guides
+
+- [OSRS Mage Arena Guides](https://magearena.online/osrs.html): Complete quest walkthroughs for Mage Arena 1 & 2, wilderness survival strategies, and god cape acquisition guides
+- [Steam Mage Arena Guide](https://magearena.online/steam-game.html): Voice spell casting tutorials, combat mechanics, PvP strategies, and equipment optimization for Steam platform
+- [Wilderness Survival Guide](https://magearena.online/osrs/wilderness-guide.html): Comprehensive PvP safety guide, combat tactics, and risk management strategies for OSRS wilderness
+- [Optimal Equipment Setups](https://magearena.online/osrs/optimal-setups.html): Best-in-slot gear configurations for different budgets, PvM and PvP scenarios
+
+## Interactive Tools
+
+- [Voice Spell Tester](https://magearena.online/tools/spell-tester.html): Practice voice commands for Steam Mage Arena spell casting with real-time feedback
+- [DPS Calculator](https://magearena.online/tools/dps-calculator.html): Calculate optimal damage output for different spell combinations and equipment setups
+- [Wilderness Heatmap](https://magearena.online/tools/wilderness-heatmap.html): Real-time PK risk assessment tool for OSRS wilderness navigation
+- [Gear Optimizer](https://magearena.online/tools/gear-optimizer.html): Equipment recommendation engine based on level, budget, and activity type
+- [Build Calculator](https://magearena.online/tools/build-calculator.html): Character stat optimization for magic-focused builds
+- [Quest Tracker](https://magearena.online/tools/quest-tracker.html): Progress tracking for magic-related quests and achievements
+
+## Strategy Resources
+
+- [Combat Guides](https://magearena.online/steam-game/combat-guide.html): Advanced combat mechanics, spell rotations, and tactical positioning
+- [PvP Strategies](https://magearena.online/steam-game/pvp-guide.html): Player vs Player tactics, counter-strategies, and arena combat techniques
+- [Equipment Database](https://magearena.online/steam-game/equipment.html): Comprehensive equipment stats, comparisons, and upgrade paths
+- [Spell Pronunciation Guide](https://magearena.online/tools/pronunciation-guide.html): Voice recognition training for accurate spell casting in Steam version
+
+## Community Resources
+
+- [Strategy Blog](https://magearena.online/blog.html): Latest tactics, meta analysis, and community-contributed strategies
+- [FAQ](https://magearena.online/faq.html): Frequently asked questions about both OSRS and Steam Mage Arena gameplay
+- [About](https://magearena.online/about.html): Platform mission, team information, and community guidelines
+
+## Optional
+
+- [Patch Notes Archive](https://magearena.online/steam-game/patch-notes.html): Historical game updates, balance changes, and new feature announcements
+- [Voice Setup Guide](https://magearena.online/steam-game/voice-setup.html): Technical configuration for optimal voice recognition performance
+- [Spell Combo Finder](https://magearena.online/tools/spell-combo-finder.html): Advanced tool for discovering powerful spell combinations and synergies

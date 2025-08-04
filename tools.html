@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mage Arena Tools - Voice Spell Tester, Build Calculator & More | MageArena.online</title>
+    <meta name="description" content="Professional Mage Arena tools including voice spell pronunciation tester, build calculator, DPS analyzer, wilderness heatmap, and gear optimizer for Steam and OSRS players.">
+    <meta name="keywords" content="mage arena tools, voice spell tester, build calculator, dps calculator, wilderness heatmap, gear optimizer">
+    <meta name="author" content="MageArena.online">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Professional Mage Arena Tools | MageArena.online">
+    <meta property="og:description" content="Essential tools for Mage Arena mastery - voice spell tester, calculators, and optimization tools.">
+    <meta property="og:image" content="https://magearena.online/image/mage-arena-tools-1200x630.jpg">
+    <meta property="og:url" content="https://magearena.online/tools.html">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools.html">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* === Dark Frost Theme - Professional Gaming UI === */
+            
+            /* Core Color Palette */
+            --obsidian-black: #0A0A0A;        /* Primary background, navigation */
+            --steel-grey: #2A2E35;            /* Cards, modals, secondary backgrounds */
+            --carbon-blue: #1D2B3A;           /* Shadows, sidebars, text backgrounds */
+            --icy-teal: #2CCED2;              /* Accent color, button hovers */
+            --frost-violet: #A48CFF;          /* Brand highlight, CTA buttons */
+            --ghost-white: #EAEAF1;           /* Soft white text (not pure white) */
+            --slate-ink: #4C5B6B;             /* Secondary text, borders, labels */
+            
+            /* Semantic Colors */
+            --primary: var(--frost-violet);
+            --secondary: var(--icy-teal);
+            --accent: var(--icy-teal);
+            
+            /* Game-specific colors */
+            --steam-blue: #66c0f4;
+            --osrs-gold: #ffb000;
+            
+            /* Text colors */
+            --text-primary: var(--ghost-white);
+            --text-secondary: var(--slate-ink);
+            --text-white: var(--ghost-white);
+            
+            /* Background colors */
+            --bg-primary: var(--obsidian-black);
+            --bg-secondary: var(--steel-grey);
+            --bg-dark: var(--carbon-blue);
+            --bg-glass: rgba(42, 46, 53, 0.8);
+            
+            /* Borders and shadows */
+            --border-color: rgba(76, 91, 107, 0.3);
+            --border-accent: rgba(44, 206, 210, 0.5);
+            --shadow-frost: 0 8px 32px rgba(44, 206, 210, 0.2);
+            --shadow-violet: 0 8px 32px rgba(164, 140, 255, 0.2);
+            
+            /* Gradient effects */
+            --gradient-primary: linear-gradient(135deg, var(--frost-violet), var(--icy-teal));
+            --gradient-tools: linear-gradient(135deg, var(--icy-teal), var(--frost-violet));
+            --gradient-glass: linear-gradient(135deg, rgba(44, 206, 210, 0.1), rgba(164, 140, 255, 0.1));
+            
+            /* Hover effects */
+            --hover-bg: rgba(44, 206, 210, 0.1);
+            --hover-glow: 0 0 20px rgba(44, 206, 210, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            /* Add frost texture background */
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(44, 206, 210, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(164, 140, 255, 0.05) 0%, transparent 50%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Main Navigation */
+        .main-header {
+            background: var(--gradient-primary);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            border-color: var(--text-white);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: var(--gradient-primary);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .main-content {
+            padding: 4rem 0;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-tools);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tool-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-features li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tool-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tool-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-breadcrumb {
+            background: var(--bg-secondary);
+            padding: 1rem 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo" aria-label="MageArena.online Home">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span class="logo-text">MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="tools.html" class="nav-link active" aria-current="page">Tools</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="nav-breadcrumb">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>→</span>
+                <span>Tools</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="page-title">🛠️ Professional Tools</h1>
+            <p class="page-subtitle">Essential tools to enhance your Mage Arena mastery</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="tools-grid">
+                <!-- Voice Spell Tester -->
+                <div class="tool-card">
+                    <span class="tool-icon">🎤</span>
+                    <h2 class="tool-title">Voice Spell Tester</h2>
+                    <p class="tool-description">
+                        Practice your voice spell pronunciation with our interactive tester. 
+                        Get real-time feedback on accuracy and improve your recognition rate.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Real-time voice recognition feedback</li>
+                        <li>Pronunciation accuracy scoring</li>
+                        <li>Practice mode for all spells</li>
+                        <li>Microphone calibration tools</li>
+                    </ul>
+                    <a href="/tools/spell-tester.html" class="tool-link">
+                        Start Testing →
+                    </a>
+                </div>
+
+                <!-- Build Calculator -->
+                <div class="tool-card">
+                    <span class="tool-icon">⚔️</span>
+                    <h2 class="tool-title">Build Calculator</h2>
+                    <p class="tool-description">
+                        Optimize your mage build with our comprehensive calculator. 
+                        Plan attribute allocation and compare different build strategies.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Attribute point optimization</li>
+                        <li>Build comparison tools</li>
+                        <li>Stat calculations and projections</li>
+                        <li>Equipment integration</li>
+                    </ul>
+                    <a href="/tools/build-calculator.html" class="tool-link">
+                        Calculate Build →
+                    </a>
+                </div>
+
+                <!-- DPS Calculator -->
+                <div class="tool-card">
+                    <span class="tool-icon">📊</span>
+                    <h2 class="tool-title">DPS Calculator</h2>
+                    <p class="tool-description">
+                        Analyze your damage output with precise DPS calculations. 
+                        Compare spells, builds, and equipment for maximum effectiveness.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Spell damage analysis</li>
+                        <li>Build DPS comparison</li>
+                        <li>Equipment impact calculation</li>
+                        <li>Burst vs sustained damage metrics</li>
+                    </ul>
+                    <a href="/tools/dps-calculator.html" class="tool-link">
+                        Analyze DPS →
+                    </a>
+                </div>
+
+                <!-- Wilderness Heatmap -->
+                <div class="tool-card">
+                    <span class="tool-icon">🗺️</span>
+                    <h2 class="tool-title">Wilderness Heatmap</h2>
+                    <p class="tool-description">
+                        Monitor PKer activity in OSRS Wilderness with our real-time heatmap. 
+                        Plan your Mage Arena trips for maximum safety.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Real-time PKer activity tracking</li>
+                        <li>Safe route recommendations</li>
+                        <li>Time-based activity patterns</li>
+                        <li>Risk level indicators</li>
+                    </ul>
+                    <a href="/tools/wilderness-heatmap.html" class="tool-link">
+                        View Heatmap →
+                    </a>
+                </div>
+
+                <!-- Gear Optimizer -->
+                <div class="tool-card">
+                    <span class="tool-icon">🎯</span>
+                    <h2 class="tool-title">Gear Optimizer</h2>
+                    <p class="tool-description">
+                        Find the optimal equipment setup for your playstyle and budget. 
+                        Compare gear combinations and maximize your magical potential.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Equipment comparison tool</li>
+                        <li>Budget-based recommendations</li>
+                        <li>Stat optimization algorithms</li>
+                        <li>Playstyle-specific builds</li>
+                    </ul>
+                    <a href="/tools/gear-optimizer.html" class="tool-link">
+                        Optimize Gear →
+                    </a>
+                </div>
+
+                <!-- Cape Calculator -->
+                <div class="tool-card">
+                    <span class="tool-icon">🏰</span>
+                    <h2 class="tool-title">Imbued Cape Calculator</h2>
+                    <p class="tool-description">
+                        Calculate the benefits of imbuing your OSRS god cape. 
+                        Compare stats and determine if the upgrade is worth the effort.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Before/after stat comparison</li>
+                        <li>Cost-benefit analysis</li>
+                        <li>Imbuing success rate calculator</li>
+                        <li>Alternative equipment suggestions</li>
+                    </ul>
+                    <a href="/tools/imbued-cape-calculator.html" class="tool-link">
+                        Calculate Benefits →
+                    </a>
+                </div>
+
+                <!-- Quest Tracker -->
+                <div class="tool-card">
+                    <span class="tool-icon">📋</span>
+                    <h2 class="tool-title">Quest Progress Tracker</h2>
+                    <p class="tool-description">
+                        Track your progress through Mage Arena quests with our interactive checklist. 
+                        Never miss a step or requirement again.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Interactive quest checklists</li>
+                        <li>Progress saving and syncing</li>
+                        <li>Requirement notifications</li>
+                        <li>Completion time estimates</li>
+                    </ul>
+                    <a href="/tools/quest-tracker.html" class="tool-link">
+                        Track Progress →
+                    </a>
+                </div>
+
+                <!-- Spell Combo Finder -->
+                <div class="tool-card">
+                    <span class="tool-icon">🔮</span>
+                    <h2 class="tool-title">Spell Combo Finder</h2>
+                    <p class="tool-description">
+                        Discover powerful spell combinations and sequences. 
+                        Learn advanced tactics for chaining spells effectively.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Spell synergy analysis</li>
+                        <li>Combo sequence optimization</li>
+                        <li>Timing and mana calculations</li>
+                        <li>Situational recommendations</li>
+                    </ul>
+                    <a href="/tools/spell-combo-finder.html" class="tool-link">
+                        Find Combos →
+                    </a>
+                </div>
+
+                <!-- Pronunciation Guide -->
+                <div class="tool-card">
+                    <span class="tool-icon">🗣️</span>
+                    <h2 class="tool-title">Pronunciation Guide</h2>
+                    <p class="tool-description">
+                        Master perfect pronunciation for all voice spells with our 
+                        comprehensive audio guide and phonetic breakdowns.
+                    </p>
+                    <ul class="tool-features">
+                        <li>Audio pronunciation examples</li>
+                        <li>Phonetic spell breakdowns</li>
+                        <li>Accent adaptation tips</li>
+                        <li>Common mistake corrections</li>
+                    </ul>
+                    <a href="/tools/pronunciation-guide.html" class="tool-link">
+                        Learn Pronunciation →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Add tool card interactions
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.tool-icon');
+                icon.style.transform = 'scale(1.2) rotate(5deg)';
+                icon.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.tool-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Add loading states for tool links
+        document.querySelectorAll('.tool-link').forEach(link => {
+            link.addEventListener('click', function() {
+                this.style.opacity = '0.7';
+                this.innerHTML = 'Loading... ⏳';
+                
+                // Reset after 2 seconds (simulated)
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                    const originalText = this.getAttribute('data-original') || 'Launch Tool →';
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+            
+            // Store original text
+            link.setAttribute('data-original', link.innerHTML);
+        });
+    </script>
+</body>
+</html>

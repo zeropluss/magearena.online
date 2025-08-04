@@ -1,0 +1,95 @@
+# robots.txt for MageArena.online
+
+# General search engine rules
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.md$
+Disallow: /comprehensive-link-check-report.md
+Disallow: /chinese-content-removal-final-report.md
+Disallow: /final-link-check-report.md
+Disallow: /link-check-completion-report.md
+Disallow: /navigation-test.html
+Disallow: /logo-preview.html
+Disallow: /create-icons.html
+Disallow: /image-gallery.html
+Disallow: /redirect-to-server.html
+Disallow: /image/process-logo.html
+Disallow: /image/create-logos.html
+
+# Sitemap
+Sitemap: https://magearena.online/sitemap.xml
+
+# AI crawler specific rules
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: anthropic-ai
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: Claude-Web
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: GoogleOther
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: DuckAssistBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.md$
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.md$
+
+# Allow AI crawlers access to specific content
+User-agent: anthropic-ai
+Allow: /blog/
+Allow: /osrs/
+Allow: /steam-game/
+Allow: /tools/
+Allow: /about.html
+Allow: /faq.html
+
+User-agent: GPTBot
+Allow: /blog/
+Allow: /osrs/
+Allow: /steam-game/
+Allow: /tools/
+Allow: /about.html
+Allow: /faq.html
+
+# Disallow AI crawlers from accessing
+User-agent: anthropic-ai
+Disallow: /privacy.html
+Disallow: /terms-of-service.html
+Disallow: /cookie-policy.html
+Disallow: /contact.html
+
+User-agent: GPTBot
+Disallow: /privacy.html
+Disallow: /terms-of-service.html
+Disallow: /cookie-policy.html
+Disallow: /contact.html

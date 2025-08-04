@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mage Build Calculator - Optimize Your Character Stats | MageArena.online</title>
+    <meta name="description" content="Interactive mage build calculator for Steam Mage Arena. Optimize attribute points, calculate spell damage, and create the perfect mage character build.">
+    <meta name="keywords" content="mage build calculator, attribute points, steam mage arena, character build, spell damage calculator">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mage Build Calculator - Optimize Your Character Stats">
+    <meta property="og:description" content="Interactive mage build calculator for creating the perfect Steam Mage Arena character.">
+    <meta property="og:url" content="https://magearena.online/tools/build-calculator.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/build-calculator.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .attribute-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+        }
+
+        .attribute-name {
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .attribute-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .attribute-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 0.25rem;
+            background: var(--primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .attribute-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .attribute-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .points-remaining {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            border: 2px solid var(--accent);
+        }
+
+        .points-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stats-display {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .build-presets {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .preset-btn {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .preset-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">🧮 Mage Build Calculator</h1>
+                <p class="tool-description">
+                    Optimize your Steam Mage Arena character build with our interactive calculator. 
+                    Allocate attribute points and see real-time stats for maximum magical effectiveness.
+                </p>
+            </div>
+
+            <div class="points-remaining">
+                <div>Available Points</div>
+                <div class="points-value" id="pointsRemaining">50</div>
+            </div>
+
+            <div class="calculator-grid">
+                <div class="calculator-section">
+                    <h3 class="section-title">📊 Attribute Points</h3>
+                    
+                    <div class="attribute-row">
+                        <span class="attribute-name">Intelligence</span>
+                        <div class="attribute-controls">
+                            <button class="attribute-btn" onclick="changeAttribute('intelligence', -1)">-</button>
+                            <span class="attribute-value" id="intelligence">10</span>
+                            <button class="attribute-btn" onclick="changeAttribute('intelligence', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="attribute-row">
+                        <span class="attribute-name">Wisdom</span>
+                        <div class="attribute-controls">
+                            <button class="attribute-btn" onclick="changeAttribute('wisdom', -1)">-</button>
+                            <span class="attribute-value" id="wisdom">10</span>
+                            <button class="attribute-btn" onclick="changeAttribute('wisdom', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="attribute-row">
+                        <span class="attribute-name">Dexterity</span>
+                        <div class="attribute-controls">
+                            <button class="attribute-btn" onclick="changeAttribute('dexterity', -1)">-</button>
+                            <span class="attribute-value" id="dexterity">10</span>
+                            <button class="attribute-btn" onclick="changeAttribute('dexterity', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="attribute-row">
+                        <span class="attribute-name">Constitution</span>
+                        <div class="attribute-controls">
+                            <button class="attribute-btn" onclick="changeAttribute('constitution', -1)">-</button>
+                            <span class="attribute-value" id="constitution">10</span>
+                            <button class="attribute-btn" onclick="changeAttribute('constitution', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="attribute-row">
+                        <span class="attribute-name">Charisma</span>
+                        <div class="attribute-controls">
+                            <button class="attribute-btn" onclick="changeAttribute('charisma', -1)">-</button>
+                            <span class="attribute-value" id="charisma">10</span>
+                            <button class="attribute-btn" onclick="changeAttribute('charisma', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3 class="section-title">⚡ Calculated Stats</h3>
+                    
+                    <div class="stats-display">
+                        <div class="stat-row">
+                            <span>Spell Damage:</span>
+                            <span class="stat-value" id="spellDamage">100</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Mana Pool:</span>
+                            <span class="stat-value" id="manaPool">200</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Mana Regen:</span>
+                            <span class="stat-value" id="manaRegen">5/sec</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Cast Speed:</span>
+                            <span class="stat-value" id="castSpeed">1.0x</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Critical Chance:</span>
+                            <span class="stat-value" id="critChance">5%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Health Points:</span>
+                            <span class="stat-value" id="healthPoints">150</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Voice Accuracy:</span>
+                            <span class="stat-value" id="voiceAccuracy">90%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="build-presets">
+                <h3 class="section-title">🎯 Build Presets</h3>
+                <div class="preset-grid">
+                    <button class="preset-btn" onclick="loadPreset('fire')">
+                        <strong>🔥 Fire Mage</strong><br>
+                        High damage, moderate mana
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('ice')">
+                        <strong>❄️ Ice Mage</strong><br>
+                        Control focus, high mana
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('lightning')">
+                        <strong>⚡ Lightning Mage</strong><br>
+                        Speed focus, critical hits
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('arcane')">
+                        <strong>🔮 Arcane Mage</strong><br>
+                        Balanced, versatile build
+                    </button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="exportBuild()">📋 Export Build</button>
+                <button class="btn btn-secondary" onclick="resetBuild()">🔄 Reset</button>
+                <button class="btn btn-secondary" onclick="saveBuild()">💾 Save Build</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const attributes = {
+            intelligence: 10,
+            wisdom: 10,
+            dexterity: 10,
+            constitution: 10,
+            charisma: 10
+        };
+
+        const maxPoints = 50;
+        const minAttribute = 5;
+        const maxAttribute = 25;
+
+        const presets = {
+            fire: { intelligence: 20, wisdom: 15, dexterity: 12, constitution: 8, charisma: 5 },
+            ice: { intelligence: 18, wisdom: 20, dexterity: 8, constitution: 12, charisma: 7 },
+            lightning: { intelligence: 15, wisdom: 12, dexterity: 20, constitution: 10, charisma: 8 },
+            arcane: { intelligence: 16, wisdom: 16, dexterity: 14, constitution: 14, charisma: 10 }
+        };
+
+        function updateDisplay() {
+            // Update attribute displays
+            for (const attr in attributes) {
+                document.getElementById(attr).textContent = attributes[attr];
+            }
+
+            // Calculate remaining points
+            const usedPoints = Object.values(attributes).reduce((sum, val) => sum + val, 0) - 50; // Starting with 10 each
+            const remaining = maxPoints - usedPoints;
+            document.getElementById('pointsRemaining').textContent = remaining;
+
+            // Update calculated stats
+            calculateStats();
+        }
+
+        function calculateStats() {
+            const int = attributes.intelligence;
+            const wis = attributes.wisdom;
+            const dex = attributes.dexterity;
+            const con = attributes.constitution;
+            const cha = attributes.charisma;
+
+            // Calculate derived stats
+            const spellDamage = Math.round(50 + (int * 3) + (wis * 1.5));
+            const manaPool = Math.round(100 + (int * 8) + (wis * 12));
+            const manaRegen = Math.round((2 + (wis * 0.3) + (int * 0.1)) * 10) / 10;
+            const castSpeed = Math.round((0.8 + (dex * 0.02)) * 100) / 100;
+            const critChance = Math.round((2 + (dex * 0.4) + (int * 0.2)) * 10) / 10;
+            const healthPoints = Math.round(100 + (con * 15) + (int * 2));
+            const voiceAccuracy = Math.round((80 + (cha * 0.8) + (int * 0.3)) * 10) / 10;
+
+            document.getElementById('spellDamage').textContent = spellDamage;
+            document.getElementById('manaPool').textContent = manaPool;
+            document.getElementById('manaRegen').textContent = manaRegen + '/sec';
+            document.getElementById('castSpeed').textContent = castSpeed + 'x';
+            document.getElementById('critChance').textContent = critChance + '%';
+            document.getElementById('healthPoints').textContent = healthPoints;
+            document.getElementById('voiceAccuracy').textContent = Math.min(voiceAccuracy, 100) + '%';
+        }
+
+        function changeAttribute(attr, change) {
+            const newValue = attributes[attr] + change;
+            const usedPoints = Object.values(attributes).reduce((sum, val) => sum + val, 0) - 50;
+            const remaining = maxPoints - usedPoints;
+
+            // Check constraints
+            if (newValue < minAttribute || newValue > maxAttribute) return;
+            if (change > 0 && remaining <= 0) return;
+
+            attributes[attr] = newValue;
+            updateDisplay();
+        }
+
+        function loadPreset(type) {
+            if (presets[type]) {
+                Object.assign(attributes, presets[type]);
+                updateDisplay();
+            }
+        }
+
+        function resetBuild() {
+            for (const attr in attributes) {
+                attributes[attr] = 10;
+            }
+            updateDisplay();
+        }
+
+        function exportBuild() {
+            const buildData = {
+                attributes: { ...attributes },
+                stats: {
+                    spellDamage: document.getElementById('spellDamage').textContent,
+                    manaPool: document.getElementById('manaPool').textContent,
+                    manaRegen: document.getElementById('manaRegen').textContent,
+                    castSpeed: document.getElementById('castSpeed').textContent,
+                    critChance: document.getElementById('critChance').textContent,
+                    healthPoints: document.getElementById('healthPoints').textContent,
+                    voiceAccuracy: document.getElementById('voiceAccuracy').textContent
+                }
+            };
+
+            const buildString = JSON.stringify(buildData, null, 2);
+            
+            // Create and download file
+            const blob = new Blob([buildString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mage-build.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function saveBuild() {
+            const buildName = prompt('Enter a name for this build:');
+            if (buildName) {
+                const builds = JSON.parse(localStorage.getItem('mageBuilds') || '{}');
+                builds[buildName] = { ...attributes };
+                localStorage.setItem('mageBuilds', JSON.stringify(builds));
+                alert('Build saved successfully!');
+            }
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>

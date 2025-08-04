@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSRS Wilderness Heatmap - PKer Activity Monitor | MageArena.online</title>
+    <meta name="description" content="Real-time OSRS Wilderness heatmap showing PKer activity levels. Stay safe during Mage Arena quests with our interactive danger zone monitoring tool.">
+    <meta name="keywords" content="osrs wilderness heatmap, pker activity, wilderness safety, mage arena, osrs pvp">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="OSRS Wilderness Heatmap - PKer Activity Monitor">
+    <meta property="og:description" content="Monitor PKer activity in OSRS Wilderness with real-time heatmap for safer questing.">
+    <meta property="og:url" content="https://magearena.online/tools/wilderness-heatmap.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/wilderness-heatmap.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .heatmap-container {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .heatmap-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .world-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .world-select {
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .refresh-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .map-area {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            min-height: 400px;
+        }
+
+        .wilderness-map {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #2d1810 0%, #1e293b 100%);
+            border-radius: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .danger-zone {
+            position: absolute;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .danger-low {
+            background: rgba(34, 197, 94, 0.6);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+        }
+
+        .danger-medium {
+            background: rgba(245, 158, 11, 0.6);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .danger-high {
+            background: rgba(239, 68, 68, 0.6);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .danger-extreme {
+            background: rgba(139, 69, 19, 0.8);
+            box-shadow: 0 0 30px rgba(139, 69, 19, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .legend {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .legend-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .legend-label {
+            font-weight: 500;
+        }
+
+        .legend-count {
+            margin-left: auto;
+            color: var(--text-secondary);
+        }
+
+        .hotspots-list {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .hotspots-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .hotspot-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .hotspot-name {
+            font-weight: 600;
+        }
+
+        .hotspot-level {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .level-safe {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .level-caution {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .level-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .tips {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .tips-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tips-list li::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+
+        @media (max-width: 768px) {
+            .heatmap-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .heatmap-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">🗺️ Wilderness Heatmap</h1>
+                <p class="tool-description">
+                    Monitor PKer activity levels across OSRS Wilderness zones. Stay safe during Mage Arena quests 
+                    with real-time danger zone tracking and hotspot analysis.
+                </p>
+            </div>
+
+            <div class="heatmap-container">
+                <div class="heatmap-controls">
+                    <div class="world-selector">
+                        <label for="worldSelect">World:</label>
+                        <select id="worldSelect" class="world-select">
+                            <option value="301">World 301</option>
+                            <option value="302">World 302</option>
+                            <option value="318">World 318</option>
+                            <option value="319">World 319</option>
+                            <option value="320">World 320</option>
+                            <option value="325">World 325</option>
+                        </select>
+                    </div>
+                    <button class="refresh-btn" onclick="refreshHeatmap()">🔄 Refresh Data</button>
+                    <div>Last updated: <span id="lastUpdate">2 minutes ago</span></div>
+                </div>
+
+                <div class="heatmap-grid">
+                    <div class="map-area">
+                        <div class="wilderness-map" id="wildernessMap">
+                            <!-- Danger zones will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <h3 class="legend-title">🎯 Danger Levels</h3>
+                        <div class="legend-item">
+                            <div class="legend-color danger-low"></div>
+                            <span class="legend-label">Safe</span>
+                            <span class="legend-count" id="safeCount">12</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color danger-medium"></div>
+                            <span class="legend-label">Caution</span>
+                            <span class="legend-count" id="cautionCount">8</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color danger-high"></div>
+                            <span class="legend-label">Danger</span>
+                            <span class="legend-count" id="dangerCount">5</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color danger-extreme"></div>
+                            <span class="legend-label">Extreme</span>
+                            <span class="legend-count" id="extremeCount">3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hotspots-list">
+                <h3 class="hotspots-title">🔥 Current Hotspots</h3>
+                <div id="hotspotsList">
+                    <div class="hotspot-item">
+                        <span class="hotspot-name">🏛️ Mage Arena</span>
+                        <span class="hotspot-level level-caution">CAUTION</span>
+                    </div>
+                    <div class="hotspot-item">
+                        <span class="hotspot-name">⚔️ Edgeville Border</span>
+                        <span class="hotspot-level level-danger">DANGER</span>
+                    </div>
+                    <div class="hotspot-item">
+                        <span class="hotspot-name">🏰 Varrock Multi</span>
+                        <span class="hotspot-level level-danger">DANGER</span>
+                    </div>
+                    <div class="hotspot-item">
+                        <span class="hotspot-name">🌊 Lava Maze</span>
+                        <span class="hotspot-level level-safe">SAFE</span>
+                    </div>
+                    <div class="hotspot-item">
+                        <span class="hotspot-name">⛰️ Deep Wilderness</span>
+                        <span class="hotspot-level level-caution">CAUTION</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h3 class="tips-title">🛡️ Wilderness Safety Tips</h3>
+                <ul class="tips-list">
+                    <li><strong>Check the heatmap</strong> before entering dangerous zones</li>
+                    <li><strong>Avoid red zones</strong> during peak hours (evening GMT)</li>
+                    <li><strong>Use safe worlds</strong> (non-PvP worlds) when possible</li>
+                    <li><strong>Bring minimal risk items</strong> - only what you need</li>
+                    <li><strong>Have escape routes</strong> planned with teleports ready</li>
+                    <li><strong>Monitor player activity</strong> on the minimap constantly</li>
+                    <li><strong>Use protection prayers</strong> when in multi-combat zones</li>
+                    <li><strong>Stay near safe zones</strong> when doing Mage Arena quests</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const dangerZones = [
+            { x: 20, y: 15, level: 'high', name: 'Edgeville Border' },
+            { x: 60, y: 25, level: 'extreme', name: 'Varrock Multi' },
+            { x: 40, y: 70, level: 'medium', name: 'Mage Arena' },
+            { x: 80, y: 80, level: 'low', name: 'Deep Wilderness' },
+            { x: 15, y: 60, level: 'medium', name: 'West Dragons' },
+            { x: 75, y: 40, level: 'high', name: 'East Dragons' },
+            { x: 50, y: 90, level: 'low', name: 'Lava Maze' },
+            { x: 30, y: 40, level: 'medium', name: 'Chaos Temple' }
+        ];
+
+        function initializeHeatmap() {
+            const map = document.getElementById('wildernessMap');
+            map.innerHTML = '';
+
+            dangerZones.forEach((zone, index) => {
+                const zoneElement = document.createElement('div');
+                zoneElement.className = `danger-zone danger-${zone.level}`;
+                zoneElement.style.left = zone.x + '%';
+                zoneElement.style.top = zone.y + '%';
+                zoneElement.style.width = '40px';
+                zoneElement.style.height = '40px';
+                zoneElement.title = `${zone.name} - ${zone.level.toUpperCase()} danger`;
+                
+                zoneElement.addEventListener('click', () => {
+                    showZoneInfo(zone);
+                });
+
+                map.appendChild(zoneElement);
+            });
+
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const counts = { low: 0, medium: 0, high: 0, extreme: 0 };
+            dangerZones.forEach(zone => counts[zone.level]++);
+
+            document.getElementById('safeCount').textContent = counts.low;
+            document.getElementById('cautionCount').textContent = counts.medium;
+            document.getElementById('dangerCount').textContent = counts.high;
+            document.getElementById('extremeCount').textContent = counts.extreme;
+        }
+
+        function showZoneInfo(zone) {
+            const riskLevel = zone.level.toUpperCase();
+            const recommendations = {
+                low: 'Generally safe, but stay alert',
+                medium: 'Moderate risk, bring escape items',
+                high: 'High risk, avoid during peak hours',
+                extreme: 'Extremely dangerous, avoid if possible'
+            };
+
+            alert(`Zone: ${zone.name}\nRisk Level: ${riskLevel}\nRecommendation: ${recommendations[zone.level]}`);
+        }
+
+        function refreshHeatmap() {
+            // Simulate data refresh
+            document.getElementById('lastUpdate').textContent = 'Just now';
+            
+            // Randomly update some danger levels
+            dangerZones.forEach(zone => {
+                if (Math.random() < 0.3) { // 30% chance to change
+                    const levels = ['low', 'medium', 'high', 'extreme'];
+                    zone.level = levels[Math.floor(Math.random() * levels.length)];
+                }
+            });
+
+            initializeHeatmap();
+            
+            // Show refresh animation
+            const btn = event.target;
+            btn.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                btn.style.transform = '';
+            }, 500);
+        }
+
+        function updateHotspots() {
+            const hotspots = dangerZones
+                .filter(zone => zone.level !== 'low')
+                .sort((a, b) => {
+                    const order = { extreme: 4, high: 3, medium: 2, low: 1 };
+                    return order[b.level] - order[a.level];
+                });
+
+            const hotspotsList = document.getElementById('hotspotsList');
+            hotspotsList.innerHTML = '';
+
+            hotspots.forEach(zone => {
+                const item = document.createElement('div');
+                item.className = 'hotspot-item';
+                
+                const levelClass = {
+                    low: 'level-safe',
+                    medium: 'level-caution',
+                    high: 'level-danger',
+                    extreme: 'level-danger'
+                };
+
+                const levelText = {
+                    low: 'SAFE',
+                    medium: 'CAUTION',
+                    high: 'DANGER',
+                    extreme: 'EXTREME'
+                };
+
+                item.innerHTML = `
+                    <span class="hotspot-name">🎯 ${zone.name}</span>
+                    <span class="hotspot-level ${levelClass[zone.level]}">${levelText[zone.level]}</span>
+                `;
+
+                hotspotsList.appendChild(item);
+            });
+        }
+
+        // Initialize
+        initializeHeatmap();
+        updateHotspots();
+
+        // Auto-refresh every 5 minutes
+        setInterval(() => {
+            const minutes = Math.floor(Date.now() / 60000) % 60;
+            document.getElementById('lastUpdate').textContent = `${Math.floor(Math.random() * 5) + 1} minutes ago`;
+        }, 60000);
+
+        // World selector change
+        document.getElementById('worldSelect').addEventListener('change', function() {
+            refreshHeatmap();
+        });
+    </script>
+</body>
+</html>

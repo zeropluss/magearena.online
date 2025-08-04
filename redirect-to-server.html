@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Redirecting to Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+        
+        .problem {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .solution {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .url {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin: 15px 0;
+            word-break: break-all;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        .countdown {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            color: #fbbf24;
+        }
+        
+        .instructions {
+            text-align: left;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚀</div>
+        <h1>Server Redirect Required</h1>
+        
+        <div class="problem">
+            <strong>❌ Current Issue:</strong><br>
+            You are using file:// protocol to open files directly, which prevents navigation from working properly.
+        </div>
+        
+        <div class="solution">
+            <strong>✅ Solution:</strong><br>
+            You need to access the website through a local server
+            
+            <div class="url">
+                http://localhost:8000
+            </div>
+            
+            <div class="countdown" id="countdown">
+                <span id="timer">5</span> 秒后自动跳转...
+            </div>
+            
+            <a href="http://localhost:8000" class="btn" id="jumpBtn">
+                🌐 立即跳转到服务器
+            </a>
+            
+            <button class="btn btn-secondary" onclick="showInstructions()">
+                📖 查看详细说明
+            </button>
+        </div>
+        
+        <div class="instructions" id="instructions" style="display: none;">
+            <h3>📋 Instructions:</h3>
+            <ol>
+                <li><strong>Click the button above</strong> or enter in address bar:<br><code>http://localhost:8000</code></li>
+                <li><strong>Ensure server is running</strong>: If inaccessible, run <code>start-server.bat</code></li>
+                <li><strong>Clear cache</strong>: Press Ctrl+F5 to force refresh</li>
+                <li><strong>Test navigation</strong>: Test all links under the server address</li>
+            </ol>
+            
+            <h3>🔧 If Problems Persist:</h3>
+            <ul>
+                <li>Open <code>fix-navigation.html</code> to use repair tools</li>
+                <li>Check browser console for error messages</li>
+                <li>Try accessing in incognito/private mode</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let countdown = 5;
+        const timerElement = document.getElementById('timer');
+        const countdownElement = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            timerElement.textContent = countdown;
+            countdown--;
+            
+            if (countdown < 0) {
+                // 自动跳转
+                window.location.href = 'http://localhost:8000';
+            }
+        }
+        
+        // 开始倒计时
+        const interval = setInterval(updateCountdown, 1000);
+        
+        // 如果用户点击按钮，停止倒计时
+        document.getElementById('jumpBtn').addEventListener('click', function() {
+            clearInterval(interval);
+            countdownElement.textContent = '正在跳转...';
+        });
+        
+        function showInstructions() {
+            const instructions = document.getElementById('instructions');
+            instructions.style.display = instructions.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // 检测当前协议
+        if (window.location.protocol === 'http:' && window.location.hostname === 'localhost') {
+            // 如果已经在服务器上，直接跳转到首页
+            window.location.href = 'http://localhost:8000';
+        }
+        
+        console.log('🚀 重定向页面已加载');
+        console.log('当前协议:', window.location.protocol);
+        console.log('目标地址: http://localhost:8000');
+    </script>
+</body>
+</html>

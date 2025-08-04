@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MageArena Logo Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .logo-preview {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .logo-item {
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+        .download-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .download-btn:hover {
+            background: #45a049;
+        }
+        #originalCanvas {
+            max-width: 300px;
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧙‍♂️ MageArena Logo Generator</h1>
+        <p>Converting your logo to circular format for website and favicon use.</p>
+        
+        <div class="logo-preview">
+            <div class="logo-item">
+                <h3>Original Logo</h3>
+                <canvas id="originalCanvas"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadImage('originalCanvas', 'magearena-logo-original.png')">
+                    Download Original
+                </button>
+            </div>
+            
+            <div class="logo-item">
+                <h3>Circular Logo (512x512)</h3>
+                <canvas id="circularCanvas512" width="512" height="512"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadImage('circularCanvas512', 'magearena-logo-512x512.png')">
+                    Download 512x512
+                </button>
+            </div>
+            
+            <div class="logo-item">
+                <h3>Circular Logo (256x256)</h3>
+                <canvas id="circularCanvas256" width="256" height="256"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadImage('circularCanvas256', 'magearena-logo-256x256.png')">
+                    Download 256x256
+                </button>
+            </div>
+            
+            <div class="logo-item">
+                <h3>Apple Touch Icon (180x180)</h3>
+                <canvas id="appleCanvas" width="180" height="180"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadImage('appleCanvas', 'apple-touch-icon.png')">
+                    Download Apple Icon
+                </button>
+            </div>
+            
+            <div class="logo-item">
+                <h3>Favicon (32x32)</h3>
+                <canvas id="faviconCanvas32" width="32" height="32"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadImage('faviconCanvas32', 'favicon-32x32.png')">
+                    Download 32x32
+                </button>
+            </div>
+            
+            <div class="logo-item">
+                <h3>Small Favicon (16x16)</h3>
+                <canvas id="faviconCanvas16" width="16" height="16"></canvas>
+                <br>
+                <button class="download-btn" onclick="downloadImage('faviconCanvas16', 'favicon-16x16.png')">
+                    Download 16x16
+                </button>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #e8f4fd; border-radius: 8px;">
+            <h3>🎯 Usage Instructions:</h3>
+            <ol>
+                <li><strong>Download all sizes</strong> using the buttons above</li>
+                <li><strong>Replace favicon files</strong> in your website root directory</li>
+                <li><strong>Update HTML head tags</strong> to reference the new icons</li>
+                <li><strong>Use 512x512</strong> for high-resolution displays and PWA</li>
+                <li><strong>Use circular logos</strong> for social media and branding</li>
+            </ol>
+        </div>
+        
+        <button class="download-btn" onclick="downloadAllLogos()" style="background: #2196F3; font-size: 16px; padding: 12px 24px; margin-top: 20px;">
+            📦 Download All Logos as ZIP
+        </button>
+    </div>
+
+    <script>
+        let originalImage = null;
+        
+        // Load the original logo
+        function loadLogo() {
+            const img = new Image();
+            img.onload = function() {
+                originalImage = img;
+                
+                // Draw original
+                const originalCanvas = document.getElementById('originalCanvas');
+                const originalCtx = originalCanvas.getContext('2d');
+                
+                // Set canvas size to fit image while maintaining aspect ratio
+                const maxSize = 300;
+                const scale = Math.min(maxSize / img.width, maxSize / img.height);
+                originalCanvas.width = img.width * scale;
+                originalCanvas.height = img.height * scale;
+                
+                originalCtx.drawImage(img, 0, 0, originalCanvas.width, originalCanvas.height);
+                
+                // Generate all circular versions
+                generateCircularLogo('circularCanvas512', 512);
+                generateCircularLogo('circularCanvas256', 256);
+                generateCircularLogo('appleCanvas', 180);
+                generateCircularLogo('faviconCanvas32', 32);
+                generateCircularLogo('faviconCanvas16', 16);
+            };
+            img.src = 'logo.png';
+        }
+        
+        function generateCircularLogo(canvasId, size) {
+            if (!originalImage) return;
+            
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Create circular clipping path
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+            ctx.clip();
+            
+            // Add subtle background gradient
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#ffffff');
+            gradient.addColorStop(1, '#f0f8ff');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Calculate scaling to fit image in circle with some padding
+            const padding = size * 0.1; // 10% padding
+            const availableSize = size - (padding * 2);
+            const scale = Math.min(availableSize / originalImage.width, availableSize / originalImage.height);
+            
+            const scaledWidth = originalImage.width * scale;
+            const scaledHeight = originalImage.height * scale;
+            
+            // Center the image
+            const x = (size - scaledWidth) / 2;
+            const y = (size - scaledHeight) / 2;
+            
+            // Draw the image
+            ctx.drawImage(originalImage, x, y, scaledWidth, scaledHeight);
+            
+            ctx.restore();
+            
+            // Add subtle border
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 1, 0, Math.PI * 2);
+            ctx.strokeStyle = '#4a90e2';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+        
+        function downloadImage(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        function downloadAllLogos() {
+            // This would require a zip library for full implementation
+            // For now, we'll trigger individual downloads
+            setTimeout(() => downloadImage('circularCanvas512', 'magearena-logo-512x512.png'), 100);
+            setTimeout(() => downloadImage('circularCanvas256', 'magearena-logo-256x256.png'), 200);
+            setTimeout(() => downloadImage('appleCanvas', 'apple-touch-icon.png'), 300);
+            setTimeout(() => downloadImage('faviconCanvas32', 'favicon-32x32.png'), 400);
+            setTimeout(() => downloadImage('faviconCanvas16', 'favicon-16x16.png'), 500);
+            
+            alert('🎉 All logos will download automatically! Check your downloads folder.');
+        }
+        
+        // Load logo when page loads
+        window.onload = loadLogo;
+    </script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSRS Wilderness Survival Guide - Stay Safe in PvP | MageArena.online</title>
+    <meta name="description" content="Complete OSRS Wilderness survival guide. Learn PvP combat tactics, escape strategies, risk management, and how to stay safe while questing in dangerous areas.">
+    <meta name="keywords" content="OSRS wilderness guide, PvP survival, wilderness safety, runescape pvp, wilderness combat">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="OSRS Wilderness Survival Guide - Stay Safe in PvP">
+    <meta property="og:description" content="Master wilderness survival with our comprehensive PvP safety guide for OSRS.">
+    <meta property="og:url" content="https://magearena.online/osrs/wilderness-guide.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/osrs/wilderness-guide.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --wilderness: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 3rem;
+        }
+
+        .guide-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .danger-warning {
+            background: rgba(220, 38, 38, 0.1);
+            border: 2px solid var(--wilderness);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .warning-title {
+            font-weight: 600;
+            color: var(--wilderness);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .warning-content {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .level-zones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .zone-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .zone-level {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--wilderness);
+            margin-bottom: 0.5rem;
+        }
+
+        .zone-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        .tip-content {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .sidebar-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .quick-list {
+            list-style: none;
+        }
+
+        .quick-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .quick-list li::before {
+            position: absolute;
+            left: 0;
+        }
+
+        .quick-list .danger::before {
+            content: "⚠️";
+        }
+
+        .quick-list .tip::before {
+            content: "💡";
+        }
+
+        .quick-list .gear::before {
+            content: "⚔️";
+        }
+
+        @media (max-width: 768px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link active">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> > <a href="/osrs.html">OSRS Guides</a> > Wilderness Survival Guide
+            </div>
+
+            <div class="page-header">
+                <h1 class="page-title">⚔️ Wilderness Survival Guide</h1>
+                <p class="page-description">
+                    Master the art of survival in OSRS's most dangerous area. Learn PvP tactics, 
+                    escape strategies, and risk management to stay alive in the Wilderness.
+                </p>
+            </div>
+
+            <div class="content-layout">
+                <div class="main-content">
+                    <div class="danger-warning">
+                        <h3 class="warning-title">⚠️ Wilderness Warning</h3>
+                        <div class="warning-content">
+                            <p>
+                                The Wilderness is a dangerous Player vs Player (PvP) area where other players can attack and kill you. 
+                                You will lose all items except your three most valuable (or four with Protect Item prayer) upon death. 
+                                Enter at your own risk and never bring items you can't afford to lose.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h2 class="section-title">🗺️ Wilderness Levels Explained</h2>
+                        
+                        <p>The Wilderness is divided into levels 1-56, determining who can attack you and teleport restrictions:</p>
+                        
+                        <div class="level-zones">
+                            <div class="zone-card">
+                                <div class="zone-level">Levels 1-20</div>
+                                <div class="zone-description">Low-risk area. Most teleports work. Popular for beginners and low-level PKing.</div>
+                            </div>
+                            <div class="zone-card">
+                                <div class="zone-level">Levels 21-30</div>
+                                <div class="zone-description">Medium-risk area. Limited teleports. Common for resource gathering and medium-level combat.</div>
+                            </div>
+                            <div class="zone-card">
+                                <div class="zone-level">Levels 31-56</div>
+                                <div class="zone-description">High-risk area. No teleports above level 30. Deep wilderness with valuable resources and bosses.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h2 class="section-title">🛡️ Essential Survival Tips</h2>
+                        
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <div class="tip-icon">👁️</div>
+                                <div class="tip-title">Stay Alert</div>
+                                <div class="tip-content">
+                                    Always watch your minimap for white dots (other players). Use the World Map to check for nearby players. 
+                                    Listen for combat sounds and be ready to run at any moment.
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">🏃</div>
+                                <div class="tip-title">Escape Routes</div>
+                                <div class="tip-content">
+                                    Know your escape routes before entering. Bring teleport tablets/runes. Use the Wilderness Ditch at level 1. 
+                                    Consider logout spots in safe areas.
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">🎒</div>
+                                <div class="tip-title">Risk Management</div>
+                                <div class="tip-content">
+                                    Never bring items you can't afford to lose. Use cheap, effective gear. Bring minimal food and supplies. 
+                                    Consider using protect item prayer.
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">⚡</div>
+                                <div class="tip-title">Combat Readiness</div>
+                                <div class="tip-content">
+                                    Keep your combat level appropriate for the area. Understand combat brackets. 
+                                    Know how to fight back or when to run. Practice switching between combat styles.
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">🌍</div>
+                                <div class="tip-title">World Selection</div>
+                                <div class="tip-content">
+                                    Choose low-population worlds for safer travel. Avoid PvP worlds unless you're looking for fights. 
+                                    Check world types before entering dangerous areas.
+                                </div>
+                            </div>
+                            
+                            <div class="tip-card">
+                                <div class="tip-icon">🕐</div>
+                                <div class="tip-title">Timing</div>
+                                <div class="tip-content">
+                                    Avoid peak hours for safer travel. Early morning and late night tend to be quieter. 
+                                    Weekend evenings are typically the most dangerous times.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h2 class="section-title">⚔️ PvP Combat Basics</h2>
+                        
+                        <h3>Combat Triangle</h3>
+                        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                            <li>Melee beats Ranged</li>
+                            <li>Ranged beats Magic</li>
+                            <li>Magic beats Melee</li>
+                        </ul>
+                        
+                        <h3 style="margin-top: 1.5rem;">Essential PvP Techniques</h3>
+                        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                            <li><strong>Combo Eating:</strong> Eat food + drink potion in same tick</li>
+                            <li><strong>Prayer Flicking:</strong> Turn prayers on/off to conserve points</li>
+                            <li><strong>Fake Outs:</strong> Pretend to run one direction, then go another</li>
+                            <li><strong>Spec Timing:</strong> Use special attacks at optimal moments</li>
+                            <li><strong>Inventory Management:</strong> Keep food easily accessible</li>
+                        </ul>
+                    </div>
+
+                    <div class="guide-section">
+                        <h2 class="section-title">🎯 Wilderness Activities</h2>
+                        
+                        <h3>Questing</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Many important quests require wilderness travel. Always research the safest routes and 
+                            bring minimal gear. Consider doing these quests during off-peak hours.
+                        </p>
+                        
+                        <h3>Resource Gathering</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            The wilderness contains unique resources like runite ore, magic trees, and chaos runes. 
+                            High risk, high reward activities that require careful planning.
+                        </p>
+                        
+                        <h3>Boss Hunting</h3>
+                        <p style="color: var(--text-secondary);">
+                            Wilderness bosses offer unique drops but come with extreme PvP risk. 
+                            Always have an escape plan and consider bringing a team for protection.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">⚠️ Quick Safety Checklist</h3>
+                        <ul class="quick-list">
+                            <li class="danger">Never bring valuable items</li>
+                            <li class="danger">Always have escape teleports</li>
+                            <li class="danger">Watch minimap constantly</li>
+                            <li class="tip">Use low-population worlds</li>
+                            <li class="tip">Travel during off-peak hours</li>
+                            <li class="gear">Bring cheap, effective gear</li>
+                            <li class="gear">Pack minimal supplies</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">🔗 Related Tools</h3>
+                        <ul class="quick-list">
+                            <li><a href="/tools/wilderness-heatmap.html" style="color: var(--accent);">Wilderness Heatmap</a></li>
+                            <li><a href="/tools/gear-optimizer.html" style="color: var(--accent);">Gear Optimizer</a></li>
+                            <li><a href="/osrs/mage-arena-1.html" style="color: var(--accent);">Mage Arena Guide</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

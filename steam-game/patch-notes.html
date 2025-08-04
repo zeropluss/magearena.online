@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Mage Arena Patch Notes - Latest Updates | MageArena.online</title>
+    <meta name="description" content="Latest Steam Mage Arena patch notes and updates. Stay informed about balance changes, new features, bug fixes, and gameplay improvements.">
+    <meta name="keywords" content="steam mage arena patch notes, game updates, balance changes, new features, bug fixes">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Steam Mage Arena Patch Notes - Latest Updates">
+    <meta property="og:description" content="Stay up-to-date with the latest Steam Mage Arena patches and game updates.">
+    <meta property="og:url" content="https://magearena.online/steam-game/patch-notes.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/steam-game/patch-notes.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .patch-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .patch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .patch-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            font-family: 'Orbitron', monospace;
+        }
+
+        .patch-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .patch-version {
+            background: var(--gradient-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .patch-date {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .patch-size {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .change-category {
+            margin-bottom: 2rem;
+        }
+
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+
+        .category-new {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .category-balance {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .category-fix {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+        }
+
+        .category-removal {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .change-list {
+            list-style: none;
+            margin-left: 1rem;
+        }
+
+        .change-item {
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .change-item::before {
+            position: absolute;
+            left: 0.75rem;
+            top: 0.75rem;
+        }
+
+        .change-new::before {
+            content: "✨";
+        }
+
+        .change-balance::before {
+            content: "⚖️";
+        }
+
+        .change-fix::before {
+            content: "🔧";
+        }
+
+        .change-removal::before {
+            content: "❌";
+        }
+
+        .change-text {
+            color: var(--text-secondary);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .developer-note {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .developer-note-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-tab.active {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .patch-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-tabs {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link active">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> > <a href="/steam-game.html">Steam Game</a> > Patch Notes
+            </div>
+
+            <div class="page-header">
+                <h1 class="page-title">📋 Patch Notes</h1>
+                <p class="page-description">
+                    Stay up-to-date with the latest Steam Mage Arena updates, balance changes, 
+                    new features, and bug fixes. Never miss an important game update again.
+                </p>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterPatches('all')">All Updates</button>
+                <button class="filter-tab" onclick="filterPatches('major')">Major Patches</button>
+                <button class="filter-tab" onclick="filterPatches('balance')">Balance Changes</button>
+                <button class="filter-tab" onclick="filterPatches('fixes')">Bug Fixes</button>
+            </div>
+
+            <div class="patch-section" data-type="major">
+                <div class="patch-header">
+                    <div class="patch-title">🌟 The Arcane Awakening</div>
+                    <div class="patch-meta">
+                        <span class="patch-version">v2.4.0</span>
+                        <span class="patch-date">December 15, 2024</span>
+                        <span class="patch-size">1.2 GB</span>
+                    </div>
+                </div>
+
+                <div class="developer-note">
+                    <div class="developer-note-title">🎯 Developer Note</div>
+                    <p>This major update introduces the long-awaited Arcane magic school, completely revamps the voice recognition system, and adds several quality-of-life improvements based on community feedback.</p>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-new">✨ New Features</div>
+                    <ul class="change-list">
+                        <li class="change-item change-new">
+                            <div class="change-text">Added <span class="highlight">Arcane Magic School</span> with 12 new spells including Arcane Orb, Mana Shield, and Reality Rift</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Introduced <span class="highlight">Voice Recognition 3.0</span> with improved accuracy and support for more accents</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">New <span class="highlight">Spell Combo System</span> - chain spells for bonus effects and damage</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Added <span class="highlight">Practice Arena</span> - safe environment to test spells and combos</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Implemented <span class="highlight">Custom Keybinds</span> for spell shortcuts and push-to-talk</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-balance">⚖️ Balance Changes</div>
+                    <ul class="change-list">
+                        <li class="change-item change-balance">
+                            <div class="change-text"><span class="highlight">Fireball</span> damage reduced from 120 to 100, but cast time decreased from 2.5s to 2.0s</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text"><span class="highlight">Lightning Bolt</span> mana cost increased from 30 to 35, critical chance increased from 15% to 20%</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text"><span class="highlight">Ice Shard</span> slow effect duration increased from 3s to 4s</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text"><span class="highlight">Magic Missile</span> now auto-targets nearest enemy within range</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-fix">🔧 Bug Fixes</div>
+                    <ul class="change-list">
+                        <li class="change-item change-fix">
+                            <div class="change-text">Fixed voice recognition failing on words ending with 'LL' sounds</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Resolved issue where spells would occasionally cast twice</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Fixed mana regeneration not working properly after using Mana Shield</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Corrected spell particle effects not displaying on some graphics cards</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="patch-section" data-type="balance">
+                <div class="patch-header">
+                    <div class="patch-title">⚖️ Balance Hotfix</div>
+                    <div class="patch-meta">
+                        <span class="patch-version">v2.3.1</span>
+                        <span class="patch-date">November 28, 2024</span>
+                        <span class="patch-size">45 MB</span>
+                    </div>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-balance">⚖️ Balance Changes</div>
+                    <ul class="change-list">
+                        <li class="change-item change-balance">
+                            <div class="change-text"><span class="highlight">Lightning Bolt</span> chain damage reduced from 75% to 60% of original damage</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text"><span class="highlight">Ice Shard</span> freeze chance reduced from 25% to 20% on critical hits</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text">Mana regeneration rate increased by 15% across all difficulty levels</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-fix">🔧 Bug Fixes</div>
+                    <ul class="change-list">
+                        <li class="change-item change-fix">
+                            <div class="change-text">Fixed exploit where players could cast spells without mana cost</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Resolved audio desync issues in multiplayer matches</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="patch-section" data-type="major">
+                <div class="patch-header">
+                    <div class="patch-title">🎮 Multiplayer Mayhem</div>
+                    <div class="patch-meta">
+                        <span class="patch-version">v2.3.0</span>
+                        <span class="patch-date">November 15, 2024</span>
+                        <span class="patch-size">800 MB</span>
+                    </div>
+                </div>
+
+                <div class="developer-note">
+                    <div class="developer-note-title">🎯 Developer Note</div>
+                    <p>The multiplayer update brings competitive and cooperative gameplay to Steam Mage Arena. Battle against friends or team up to face challenging dungeons together!</p>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-new">✨ New Features</div>
+                    <ul class="change-list">
+                        <li class="change-item change-new">
+                            <div class="change-text">Added <span class="highlight">4v4 PvP Arena</span> with ranked matchmaking</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Introduced <span class="highlight">Co-op Dungeons</span> for 2-4 players</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">New <span class="highlight">Spectator Mode</span> for watching matches</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Added <span class="highlight">Guild System</span> with guild halls and tournaments</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Implemented <span class="highlight">Cross-platform Play</span> between PC and Steam Deck</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-balance">⚖️ Balance Changes</div>
+                    <ul class="change-list">
+                        <li class="change-item change-balance">
+                            <div class="change-text">All spell damage reduced by 10% in PvP to increase match duration</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text">Healing spells now have 50% effectiveness in PvP</div>
+                        </li>
+                        <li class="change-item change-balance">
+                            <div class="change-text">Mana costs increased by 20% in competitive modes</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="patch-section" data-type="fixes">
+                <div class="patch-header">
+                    <div class="patch-title">🔧 Quality of Life Update</div>
+                    <div class="patch-meta">
+                        <span class="patch-version">v2.2.3</span>
+                        <span class="patch-date">October 30, 2024</span>
+                        <span class="patch-size">120 MB</span>
+                    </div>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-new">✨ New Features</div>
+                    <ul class="change-list">
+                        <li class="change-item change-new">
+                            <div class="change-text">Added <span class="highlight">Colorblind Support</span> with customizable spell effect colors</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">Introduced <span class="highlight">Accessibility Options</span> including text-to-speech for spell names</div>
+                        </li>
+                        <li class="change-item change-new">
+                            <div class="change-text">New <span class="highlight">Performance Mode</span> for lower-end hardware</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="change-category">
+                    <div class="category-title category-fix">🔧 Bug Fixes</div>
+                    <ul class="change-list">
+                        <li class="change-item change-fix">
+                            <div class="change-text">Fixed memory leak causing performance degradation after extended play</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Resolved issue where game would crash on Alt+Tab in fullscreen mode</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Fixed spell icons not loading properly on first launch</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Corrected save file corruption issue affecting character progression</div>
+                        </li>
+                        <li class="change-item change-fix">
+                            <div class="change-text">Fixed voice recognition not working with certain USB microphones</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function filterPatches(type) {
+            // Update button states
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show/hide patches based on filter
+            const patches = document.querySelectorAll('.patch-section');
+            patches.forEach(patch => {
+                if (type === 'all') {
+                    patch.style.display = 'block';
+                } else {
+                    const patchType = patch.getAttribute('data-type');
+                    if (type === 'major' && patchType === 'major') {
+                        patch.style.display = 'block';
+                    } else if (type === 'balance' && patchType === 'balance') {
+                        patch.style.display = 'block';
+                    } else if (type === 'fixes' && patchType === 'fixes') {
+                        patch.style.display = 'block';
+                    } else {
+                        patch.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSRS Quest Tracker - Track Your Progress | MageArena.online</title>
+    <meta name="description" content="Track your OSRS quest progress with our interactive quest tracker. Monitor completion status, requirements, and rewards for all quests.">
+    <meta name="keywords" content="osrs quest tracker, quest progress, runescape quests, quest guide">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="OSRS Quest Tracker - Track Your Progress">
+    <meta property="og:description" content="Interactive quest tracker for OSRS players to monitor quest completion and progress.">
+    <meta property="og:url" content="https://magearena.online/tools/quest-tracker.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/quest-tracker.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tracker-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .quest-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .quest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .quest-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .quest-card.completed {
+            border-color: var(--success);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .quest-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .quest-name {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .quest-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .status-incomplete {
+            background: rgba(107, 114, 128, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .status-in-progress {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .quest-requirements {
+            margin-bottom: 1rem;
+        }
+
+        .requirement {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .quest-rewards {
+            font-size: 0.875rem;
+            color: var(--accent);
+        }
+
+        .progress-summary {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .progress-label {
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .quest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">📋 Quest Tracker</h1>
+                <p class="tool-description">
+                    Track your OSRS quest progress with our interactive quest tracker. 
+                    Monitor completion status, requirements, and rewards for all quests.
+                </p>
+            </div>
+
+            <div class="progress-summary">
+                <div class="progress-number" id="completedCount">0</div>
+                <div class="progress-label">Quests Completed</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-label">
+                    <span id="progressText">0 / 154 Quests (0%)</span>
+                </div>
+            </div>
+
+            <div class="tracker-section">
+                <h2 class="section-title">🔍 Quest Filters</h2>
+                
+                <div class="quest-filters">
+                    <button class="filter-btn active" onclick="filterQuests('all')">All Quests</button>
+                    <button class="filter-btn" onclick="filterQuests('completed')">Completed</button>
+                    <button class="filter-btn" onclick="filterQuests('incomplete')">Incomplete</button>
+                    <button class="filter-btn" onclick="filterQuests('free')">Free-to-Play</button>
+                    <button class="filter-btn" onclick="filterQuests('members')">Members</button>
+                    <button class="filter-btn" onclick="filterQuests('novice')">Novice</button>
+                    <button class="filter-btn" onclick="filterQuests('intermediate')">Intermediate</button>
+                    <button class="filter-btn" onclick="filterQuests('experienced')">Experienced</button>
+                    <button class="filter-btn" onclick="filterQuests('master')">Master</button>
+                </div>
+            </div>
+
+            <div class="tracker-section">
+                <h2 class="section-title">🏛️ Mage Arena Quests</h2>
+                
+                <div class="quest-grid" id="questGrid">
+                    <!-- Quests will be dynamically populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const quests = [
+            {
+                name: "Mage Arena I",
+                difficulty: "experienced",
+                type: "members",
+                requirements: ["60 Magic", "Ability to survive in level 56 Wilderness"],
+                rewards: ["God cape", "God staff", "Ability to cast god spells"],
+                status: "incomplete"
+            },
+            {
+                name: "Mage Arena II",
+                difficulty: "master",
+                type: "members",
+                requirements: ["Mage Arena I completed", "75 Magic recommended"],
+                rewards: ["Imbued god cape", "Enhanced god spells"],
+                status: "incomplete"
+            },
+            {
+                name: "Rune Mysteries",
+                difficulty: "novice",
+                type: "free",
+                requirements: ["None"],
+                rewards: ["Access to Runecrafting", "Air talisman"],
+                status: "incomplete"
+            },
+            {
+                name: "Witch's Potion",
+                difficulty: "novice",
+                type: "free",
+                requirements: ["None"],
+                rewards: ["325 Magic XP", "Access to Hetty's house"],
+                status: "incomplete"
+            },
+            {
+                name: "Imp Catcher",
+                difficulty: "novice",
+                type: "free",
+                requirements: ["None"],
+                rewards: ["875 Magic XP", "Amulet of accuracy"],
+                status: "incomplete"
+            },
+            {
+                name: "Desert Treasure",
+                difficulty: "master",
+                type: "members",
+                requirements: ["53 Thieving", "50 Firemaking", "10 Slayer", "The Dig Site"],
+                rewards: ["Ancient Magicks", "Ancient staff"],
+                status: "incomplete"
+            },
+            {
+                name: "Lunar Diplomacy",
+                difficulty: "experienced",
+                type: "members",
+                requirements: ["61 Crafting", "40 Defence", "49 Firemaking", "5 Herblore"],
+                rewards: ["Lunar spells", "Lunar equipment"],
+                status: "incomplete"
+            },
+            {
+                name: "Dream Mentor",
+                difficulty: "master",
+                type: "members",
+                requirements: ["Lunar Diplomacy", "85 Combat level"],
+                rewards: ["Enhanced Lunar spells", "Lunar spellbook teleports"],
+                status: "incomplete"
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function initializeTracker() {
+            renderQuests();
+            updateProgress();
+        }
+
+        function renderQuests() {
+            const grid = document.getElementById('questGrid');
+            grid.innerHTML = '';
+
+            const filteredQuests = quests.filter(quest => {
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'completed') return quest.status === 'completed';
+                if (currentFilter === 'incomplete') return quest.status !== 'completed';
+                return quest.type === currentFilter || quest.difficulty === currentFilter;
+            });
+
+            filteredQuests.forEach((quest, index) => {
+                const questCard = document.createElement('div');
+                questCard.className = `quest-card ${quest.status}`;
+                
+                const statusClass = quest.status === 'completed' ? 'status-completed' : 
+                                  quest.status === 'in-progress' ? 'status-in-progress' : 'status-incomplete';
+                
+                const statusText = quest.status === 'completed' ? 'Completed' : 
+                                 quest.status === 'in-progress' ? 'In Progress' : 'Not Started';
+
+                questCard.innerHTML = `
+                    <div class="quest-header">
+                        <div class="quest-name">${quest.name}</div>
+                        <div class="quest-status ${statusClass}">${statusText}</div>
+                    </div>
+                    <div class="quest-requirements">
+                        <strong>Requirements:</strong><br>
+                        ${quest.requirements.map(req => `<div class="requirement">• ${req}</div>`).join('')}
+                    </div>
+                    <div class="quest-rewards">
+                        <strong>Rewards:</strong> ${quest.rewards.join(', ')}
+                    </div>
+                `;
+
+                questCard.addEventListener('click', () => toggleQuestStatus(index));
+                grid.appendChild(questCard);
+            });
+        }
+
+        function filterQuests(filter) {
+            currentFilter = filter;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderQuests();
+        }
+
+        function toggleQuestStatus(index) {
+            const quest = quests[index];
+            if (quest.status === 'completed') {
+                quest.status = 'incomplete';
+            } else if (quest.status === 'in-progress') {
+                quest.status = 'completed';
+            } else {
+                quest.status = 'in-progress';
+            }
+            
+            renderQuests();
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const completed = quests.filter(q => q.status === 'completed').length;
+            const total = quests.length;
+            const percentage = Math.round((completed / total) * 100);
+
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${completed} / ${total} Quests (${percentage}%)`;
+        }
+
+        function saveProgress() {
+            localStorage.setItem('questProgress', JSON.stringify(quests));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('questProgress');
+            if (saved) {
+                const savedQuests = JSON.parse(saved);
+                savedQuests.forEach((savedQuest, index) => {
+                    if (quests[index] && quests[index].name === savedQuest.name) {
+                        quests[index].status = savedQuest.status;
+                    }
+                });
+            }
+        }
+
+        // Initialize
+        loadProgress();
+        initializeTracker();
+    </script>
+</body>
+</html>

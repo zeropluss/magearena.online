@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Mage Arena Equipment Guide - Gear & Items | MageArena.online</title>
+    <meta name="description" content="Complete equipment guide for Steam Mage Arena. Learn about magical gear, weapons, armor, and accessories to optimize your mage character build.">
+    <meta name="keywords" content="steam mage arena equipment, magical gear, weapons guide, armor guide, mage items">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Steam Mage Arena Equipment Guide - Gear & Items">
+    <meta property="og:description" content="Master magical equipment selection with our comprehensive gear optimization guide.">
+    <meta property="og:url" content="https://magearena.online/steam-game/equipment.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/steam-game/equipment.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --legendary: #ff6b35;
+            --epic: #9333ea;
+            --rare: #2563eb;
+            --common: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .equipment-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .equipment-card {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .equipment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .equipment-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .equipment-type {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .rarity-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .rarity-legendary {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--legendary);
+            border: 1px solid var(--legendary);
+        }
+
+        .rarity-epic {
+            background: rgba(147, 51, 234, 0.2);
+            color: var(--epic);
+            border: 1px solid var(--epic);
+        }
+
+        .rarity-rare {
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--rare);
+            border: 1px solid var(--rare);
+        }
+
+        .rarity-common {
+            background: rgba(107, 114, 128, 0.2);
+            color: var(--common);
+            border: 1px solid var(--common);
+        }
+
+        .equipment-stats {
+            margin-bottom: 1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .stat-name {
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .equipment-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .equipment-effect {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 0.25rem;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--accent);
+        }
+
+        .slot-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .slot-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .slot-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slot-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .slot-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .tier-section {
+            margin-bottom: 2rem;
+        }
+
+        .tier-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+
+        .tier-beginner {
+            background: rgba(107, 114, 128, 0.2);
+            color: var(--common);
+        }
+
+        .tier-intermediate {
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--rare);
+        }
+
+        .tier-advanced {
+            background: rgba(147, 51, 234, 0.2);
+            color: var(--epic);
+        }
+
+        .tier-endgame {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--legendary);
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slot-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link active">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> > <a href="/steam-game.html">Steam Game</a> > Equipment Guide
+            </div>
+
+            <div class="page-header">
+                <h1 class="page-title">⚔️ Equipment Guide</h1>
+                <p class="page-description">
+                    Master magical equipment selection in Steam Mage Arena. Learn about weapons, armor, 
+                    and accessories to create the perfect mage build for your playstyle.
+                </p>
+            </div>
+
+            <div class="equipment-section">
+                <h2 class="section-title">🎽 Equipment Slots Overview</h2>
+                
+                <div class="slot-overview">
+                    <div class="slot-card">
+                        <div class="slot-icon">🧙‍♂️</div>
+                        <div class="slot-name">Helmet</div>
+                        <div class="slot-description">Provides magic attack bonus and defense</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">📿</div>
+                        <div class="slot-name">Amulet</div>
+                        <div class="slot-description">Enhances spell power and mana efficiency</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">🦸‍♂️</div>
+                        <div class="slot-name">Cape</div>
+                        <div class="slot-description">Balanced stats with special effects</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">🪄</div>
+                        <div class="slot-name">Weapon</div>
+                        <div class="slot-description">Primary source of spell damage</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">👕</div>
+                        <div class="slot-name">Chest</div>
+                        <div class="slot-description">Major defense and magic bonuses</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">🛡️</div>
+                        <div class="slot-name">Shield</div>
+                        <div class="slot-description">Defense and spell reflection</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">👖</div>
+                        <div class="slot-name">Legs</div>
+                        <div class="slot-description">Defense and movement bonuses</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">🧤</div>
+                        <div class="slot-name">Gloves</div>
+                        <div class="slot-description">Casting speed and accuracy</div>
+                    </div>
+                    
+                    <div class="slot-card">
+                        <div class="slot-icon">👢</div>
+                        <div class="slot-name">Boots</div>
+                        <div class="slot-description">Movement speed and stability</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-section">
+                <div class="tier-section">
+                    <h3 class="tier-title tier-beginner">Beginner Equipment (Levels 1-20)</h3>
+                    
+                    <div class="equipment-grid">
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Apprentice Staff</div>
+                                    <div class="equipment-type">Weapon</div>
+                                </div>
+                                <div class="rarity-badge rarity-common">Common</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+15</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Cast Speed:</span>
+                                    <span class="stat-value">+5%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Basic staff for new mages. Reliable and affordable starting weapon.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Reduces mana cost of basic spells by 10%
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Novice Robes</div>
+                                    <div class="equipment-type">Chest Armor</div>
+                                </div>
+                                <div class="rarity-badge rarity-common">Common</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Defense:</span>
+                                    <span class="stat-value">+20</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Mana Pool:</span>
+                                    <span class="stat-value">+50</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Standard robes for apprentice mages. Provides basic protection and mana.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Increases mana regeneration by 2 per second
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Student's Amulet</div>
+                                    <div class="equipment-type">Amulet</div>
+                                </div>
+                                <div class="rarity-badge rarity-common">Common</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+8</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Spell Accuracy:</span>
+                                    <span class="stat-value">+10%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Simple amulet that helps with spell accuracy for learning mages.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Failed spells refund 50% of mana cost
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tier-section">
+                    <h3 class="tier-title tier-intermediate">Intermediate Equipment (Levels 21-40)</h3>
+                    
+                    <div class="equipment-grid">
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Elemental Staff</div>
+                                    <div class="equipment-type">Weapon</div>
+                                </div>
+                                <div class="rarity-badge rarity-rare">Rare</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+35</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Spell Damage:</span>
+                                    <span class="stat-value">+15%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Critical Chance:</span>
+                                    <span class="stat-value">+8%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Infused with elemental energies, this staff amplifies spell power significantly.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Spells have a 15% chance to not consume mana
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Mystic Vestments</div>
+                                    <div class="equipment-type">Full Set</div>
+                                </div>
+                                <div class="rarity-badge rarity-rare">Rare</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+45</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Defense:</span>
+                                    <span class="stat-value">+60</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Mana Pool:</span>
+                                    <span class="stat-value">+120</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Complete set of mystic robes. Wearing all pieces grants additional bonuses.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Set Bonus:</strong> +20% spell damage, +25% mana efficiency
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Arcane Focus</div>
+                                    <div class="equipment-type">Amulet</div>
+                                </div>
+                                <div class="rarity-badge rarity-rare">Rare</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+25</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Cast Speed:</span>
+                                    <span class="stat-value">+15%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Spell Range:</span>
+                                    <span class="stat-value">+20%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Powerful focusing crystal that enhances spell casting capabilities.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Spells can chain to nearby enemies (25% damage)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tier-section">
+                    <h3 class="tier-title tier-advanced">Advanced Equipment (Levels 41-60)</h3>
+                    
+                    <div class="equipment-grid">
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Voidcaller Staff</div>
+                                    <div class="equipment-type">Weapon</div>
+                                </div>
+                                <div class="rarity-badge rarity-epic">Epic</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+65</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Spell Damage:</span>
+                                    <span class="stat-value">+30%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Critical Damage:</span>
+                                    <span class="stat-value">+50%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Forged from void essence, this staff channels immense magical power.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Critical hits summon void rifts that deal area damage
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Archmagus Regalia</div>
+                                    <div class="equipment-type">Full Set</div>
+                                </div>
+                                <div class="rarity-badge rarity-epic">Epic</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+80</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Defense:</span>
+                                    <span class="stat-value">+100</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">All Resistances:</span>
+                                    <span class="stat-value">+25%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Legendary robes worn by the greatest mages in history.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Set Bonus:</strong> Immune to spell interruption, +40% spell damage
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Temporal Pendant</div>
+                                    <div class="equipment-type">Amulet</div>
+                                </div>
+                                <div class="rarity-badge rarity-epic">Epic</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+40</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Cooldown Reduction:</span>
+                                    <span class="stat-value">+25%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Mana Efficiency:</span>
+                                    <span class="stat-value">+30%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Manipulates time itself to enhance magical capabilities.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> 10% chance to reset all spell cooldowns on cast
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tier-section">
+                    <h3 class="tier-title tier-endgame">Endgame Equipment (Level 60+)</h3>
+                    
+                    <div class="equipment-grid">
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Reality Render</div>
+                                    <div class="equipment-type">Weapon</div>
+                                </div>
+                                <div class="rarity-badge rarity-legendary">Legendary</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+100</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Spell Damage:</span>
+                                    <span class="stat-value">+50%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Penetration:</span>
+                                    <span class="stat-value">+75%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Ultimate weapon that tears through the fabric of reality itself.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Spells ignore all resistances and have 25% chance to duplicate
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Cosmos Weaver Set</div>
+                                    <div class="equipment-type">Full Set</div>
+                                </div>
+                                <div class="rarity-badge rarity-legendary">Legendary</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+150</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">All Stats:</span>
+                                    <span class="stat-value">+50%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Transcendence:</span>
+                                    <span class="stat-value">+100%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                Armor woven from the essence of creation itself. Grants near-godlike power.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Set Bonus:</strong> Transcend mortal limitations - all spells cost 1 mana
+                            </div>
+                        </div>
+
+                        <div class="equipment-card">
+                            <div class="equipment-header">
+                                <div>
+                                    <div class="equipment-name">Infinity Stone</div>
+                                    <div class="equipment-type">Amulet</div>
+                                </div>
+                                <div class="rarity-badge rarity-legendary">Legendary</div>
+                            </div>
+                            <div class="equipment-stats">
+                                <div class="stat-row">
+                                    <span class="stat-name">Magic Attack:</span>
+                                    <span class="stat-value">+∞</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Spell Power:</span>
+                                    <span class="stat-value">+∞</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-name">Reality Control:</span>
+                                    <span class="stat-value">+100%</span>
+                                </div>
+                            </div>
+                            <div class="equipment-description">
+                                The ultimate magical artifact. Contains infinite magical potential.
+                            </div>
+                            <div class="equipment-effect">
+                                <strong>Effect:</strong> Rewrite the laws of magic - create custom spells
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-section">
+                <h2 class="section-title">📊 Equipment Comparison</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Equipment Tier</th>
+                            <th>Level Range</th>
+                            <th>Magic Attack</th>
+                            <th>Special Effects</th>
+                            <th>Acquisition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rarity-badge rarity-common">Beginner</span></td>
+                            <td>1-20</td>
+                            <td>+8 to +20</td>
+                            <td>Basic utility effects</td>
+                            <td>Vendors, early quests</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rarity-badge rarity-rare">Intermediate</span></td>
+                            <td>21-40</td>
+                            <td>+25 to +50</td>
+                            <td>Enhanced spell effects</td>
+                            <td>Dungeons, crafting</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rarity-badge rarity-epic">Advanced</span></td>
+                            <td>41-60</td>
+                            <td>+40 to +80</td>
+                            <td>Powerful abilities</td>
+                            <td>Raids, rare drops</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rarity-badge rarity-legendary">Endgame</span></td>
+                            <td>60+</td>
+                            <td>+100+</td>
+                            <td>Reality-altering</td>
+                            <td>Ultimate challenges</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

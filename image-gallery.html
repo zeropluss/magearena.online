@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery - MageArena.online</title>
+    <meta name="description" content="Visual gallery showcasing MageArena.online's game assets, logos, and magical imagery for Steam Mage Arena and OSRS guides.">
+    <meta name="keywords" content="mage arena images, game assets, gallery, steam mage arena, osrs god capes">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-white: #ffffff;
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #2A2E35;
+            --border-color: rgba(76, 91, 107, 0.3);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            background: var(--gradient-primary);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        .main {
+            padding: 3rem 0;
+        }
+
+        .gallery-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .image-card {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-card img {
+            width: 100%;
+            max-width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .image-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-white);
+        }
+
+        .image-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .image-usage {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+
+        .logo-showcase {
+            text-align: center;
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .logo-showcase img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🎨 MageArena Image Gallery</h1>
+            <p>Visual assets and imagery for our magical gaming guides</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+            <!-- Logo Showcase -->
+            <div class="logo-showcase">
+                <img src="/image/logo.png" alt="MageArena.online Main Logo">
+                <h2>MageArena.online Official Logo</h2>
+                <p>Our primary brand identity used across all pages</p>
+            </div>
+
+            <!-- Main Content Images -->
+            <section class="gallery-section">
+                <h2 class="section-title">Content Images</h2>
+                <div class="image-grid">
+                    <div class="image-card">
+                        <img src="/image/images.jpg" alt="Steam Mage Arena">
+                        <h3 class="image-title">Steam Mage Arena</h3>
+                        <p class="image-description">Voice-controlled spell casting gameplay</p>
+                        <div class="image-usage">Used in: Homepage Steam section</div>
+                    </div>
+
+                    <div class="image-card">
+                        <img src="/image/images (1).jpg" alt="OSRS God Cape">
+                        <h3 class="image-title">OSRS God Cape</h3>
+                        <p class="image-description">Powerful magical equipment from OSRS</p>
+                        <div class="image-usage">Used in: Homepage OSRS section</div>
+                    </div>
+
+                    <div class="image-card">
+                        <img src="/image/images (2).jpg" alt="Mage Tools">
+                        <h3 class="image-title">Mage Arena Tools</h3>
+                        <p class="image-description">Essential calculators and utilities</p>
+                        <div class="image-usage">Used in: Homepage Tools section</div>
+                    </div>
+
+                    <div class="image-card">
+                        <img src="/image/images (3).jpg" alt="Community">
+                        <h3 class="image-title">Community & Blog</h3>
+                        <p class="image-description">Player discussions and strategies</p>
+                        <div class="image-usage">Used in: Homepage Community section</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- God Cape Images -->
+            <section class="gallery-section">
+                <h2 class="section-title">OSRS God Capes</h2>
+                <div class="image-grid">
+                    <div class="image-card">
+                        <img src="/image/images (4).jpg" alt="Saradomin Cape">
+                        <h3 class="image-title">Saradomin God Cape</h3>
+                        <p class="image-description">Blue magical cloak of order and light</p>
+                        <div class="image-usage">Used in: OSRS page Saradomin section</div>
+                    </div>
+
+                    <div class="image-card">
+                        <img src="/image/images (5).jpg" alt="Guthix Cape">
+                        <h3 class="image-title">Guthix God Cape</h3>
+                        <p class="image-description">Green nature-themed cloak of balance</p>
+                        <div class="image-usage">Used in: OSRS page Guthix section</div>
+                    </div>
+
+                    <div class="image-card">
+                        <img src="/image/images (6).jpg" alt="Zamorak Cape">
+                        <h3 class="image-title">Zamorak God Cape</h3>
+                        <p class="image-description">Red flame-themed cloak of chaos</p>
+                        <div class="image-usage">Used in: OSRS page Zamorak section</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Assets -->
+            <section class="gallery-section">
+                <h2 class="section-title">Additional Assets</h2>
+                <div class="image-grid">
+                    <div class="image-card">
+                        <img src="/image/game-screenshot.jpg" alt="Game Screenshot">
+                        <h3 class="image-title">Game Screenshot</h3>
+                        <p class="image-description">In-game magical combat scene</p>
+                        <div class="image-usage">Available for future content</div>
+                    </div>
+
+                    <div class="image-card">
+                        <img src="/image/magic-scene.jpg" alt="Magic Scene">
+                        <h3 class="image-title">Magic Scene</h3>
+                        <p class="image-description">Mystical magical environment</p>
+                        <div class="image-usage">Available for future content</div>
+                    </div>
+                </div>
+            </section>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="index.html" class="back-link">
+                    ← Return to MageArena.online
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

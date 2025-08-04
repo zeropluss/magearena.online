@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spell Combo Finder - Discover Powerful Combinations | MageArena.online</title>
+    <meta name="description" content="Discover powerful spell combinations for Steam Mage Arena. Find optimal spell sequences, combo timings, and synergies for maximum damage output.">
+    <meta name="keywords" content="spell combo finder, magic combinations, steam mage arena, spell synergy, combo guide">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Spell Combo Finder - Discover Powerful Combinations">
+    <meta property="og:description" content="Find optimal spell combinations and sequences for maximum magical damage.">
+    <meta property="og:url" content="https://magearena.online/tools/spell-combo-finder.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/spell-combo-finder.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --fire: #ff6b35;
+            --ice: #4fc3f7;
+            --lightning: #ffd700;
+            --arcane: #9c27b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .finder-section {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .spell-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .spell-btn {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .spell-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .spell-btn.selected {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .fire { border-color: var(--fire); }
+        .ice { border-color: var(--ice); }
+        .lightning { border-color: var(--lightning); }
+        .arcane { border-color: var(--arcane); }
+
+        .combo-builder {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .combo-sequence {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            min-height: 60px;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 0.5rem;
+            border: 2px dashed var(--border-color);
+        }
+
+        .combo-spell {
+            background: var(--gradient-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .combo-spell:hover {
+            transform: scale(1.05);
+        }
+
+        .combo-spell .remove-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .combo-arrow {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .combo-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .combo-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .suggestion-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .suggestion-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        .suggestion-sequence {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-spell {
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .suggestion-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .suggestion-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+        }
+
+        .difficulty-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .difficulty-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .difficulty-hard {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .combo-sequence {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .combo-arrow {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">🔮 Spell Combo Finder</h1>
+                <p class="tool-description">
+                    Discover powerful spell combinations for Steam Mage Arena. Build custom sequences, 
+                    analyze damage output, and find the perfect combo for your playstyle.
+                </p>
+            </div>
+
+            <div class="finder-section">
+                <h2 class="section-title">🎯 Spell Selection</h2>
+                
+                <div class="spell-selector">
+                    <button class="spell-btn fire" onclick="addSpell('🔥 FIREBALL')">🔥 FIREBALL</button>
+                    <button class="spell-btn ice" onclick="addSpell('❄️ ICE SHARD')">❄️ ICE SHARD</button>
+                    <button class="spell-btn lightning" onclick="addSpell('⚡ LIGHTNING')">⚡ LIGHTNING</button>
+                    <button class="spell-btn arcane" onclick="addSpell('🔮 MISSILE')">🔮 MISSILE</button>
+                    <button class="spell-btn" onclick="addSpell('🛡️ SHIELD')">🛡️ SHIELD</button>
+                    <button class="spell-btn" onclick="addSpell('💨 TELEPORT')">💨 TELEPORT</button>
+                    <button class="spell-btn" onclick="addSpell('⚡ CHAIN')">⚡ CHAIN</button>
+                    <button class="spell-btn" onclick="addSpell('🌪️ VORTEX')">🌪️ VORTEX</button>
+                </div>
+            </div>
+
+            <div class="finder-section">
+                <h2 class="section-title">⚡ Combo Builder</h2>
+                
+                <div class="combo-builder">
+                    <div class="combo-sequence" id="comboSequence">
+                        <span style="color: var(--text-secondary); font-style: italic;">Click spells above to build your combo...</span>
+                    </div>
+                    
+                    <div class="combo-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalDamage">0</div>
+                            <div class="stat-label">Total Damage</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="manaCost">0</div>
+                            <div class="stat-label">Mana Cost</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="castTime">0.0s</div>
+                            <div class="stat-label">Cast Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="efficiency">0</div>
+                            <div class="stat-label">DPS</div>
+                        </div>
+                    </div>
+
+                    <div class="control-buttons">
+                        <button class="btn btn-primary" onclick="analyzeCombo()">📊 Analyze Combo</button>
+                        <button class="btn btn-secondary" onclick="clearCombo()">🗑️ Clear</button>
+                        <button class="btn btn-secondary" onclick="saveCombo()">💾 Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="finder-section">
+                <h2 class="section-title">💡 Suggested Combos</h2>
+                
+                <div class="combo-suggestions" id="suggestions">
+                    <!-- Suggestions will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const spellData = {
+            '🔥 FIREBALL': { damage: 100, mana: 25, castTime: 2.0, element: 'fire' },
+            '❄️ ICE SHARD': { damage: 80, mana: 20, castTime: 1.5, element: 'ice' },
+            '⚡ LIGHTNING': { damage: 120, mana: 35, castTime: 2.5, element: 'lightning' },
+            '🔮 MISSILE': { damage: 60, mana: 15, castTime: 1.0, element: 'arcane' },
+            '🛡️ SHIELD': { damage: 0, mana: 30, castTime: 1.0, element: 'defensive' },
+            '💨 TELEPORT': { damage: 0, mana: 40, castTime: 0.5, element: 'utility' },
+            '⚡ CHAIN': { damage: 90, mana: 30, castTime: 1.8, element: 'lightning' },
+            '🌪️ VORTEX': { damage: 150, mana: 50, castTime: 3.0, element: 'arcane' }
+        };
+
+        const suggestedCombos = [
+            {
+                name: "Burst Damage",
+                sequence: ['⚡ LIGHTNING', '🔥 FIREBALL', '🔮 MISSILE'],
+                description: "High damage combo for eliminating priority targets quickly.",
+                difficulty: "medium"
+            },
+            {
+                name: "Crowd Control",
+                sequence: ['❄️ ICE SHARD', '❄️ ICE SHARD', '🌪️ VORTEX'],
+                description: "Slow and control multiple enemies with area effects.",
+                difficulty: "easy"
+            },
+            {
+                name: "Chain Lightning",
+                sequence: ['⚡ LIGHTNING', '⚡ CHAIN', '⚡ LIGHTNING'],
+                description: "Devastating electrical combo that chains between enemies.",
+                difficulty: "hard"
+            },
+            {
+                name: "Safe Caster",
+                sequence: ['🛡️ SHIELD', '🔥 FIREBALL', '💨 TELEPORT'],
+                description: "Defensive combo for hit-and-run tactics.",
+                difficulty: "easy"
+            },
+            {
+                name: "Elemental Fusion",
+                sequence: ['🔥 FIREBALL', '❄️ ICE SHARD', '⚡ LIGHTNING'],
+                description: "Combines all elements for balanced damage and effects.",
+                difficulty: "medium"
+            },
+            {
+                name: "Arcane Devastation",
+                sequence: ['🔮 MISSILE', '🌪️ VORTEX', '🔮 MISSILE'],
+                description: "Pure arcane power for maximum magical damage.",
+                difficulty: "hard"
+            }
+        ];
+
+        let currentCombo = [];
+
+        function addSpell(spellName) {
+            if (currentCombo.length < 6) { // Max 6 spells per combo
+                currentCombo.push(spellName);
+                updateComboDisplay();
+                calculateStats();
+            }
+        }
+
+        function removeSpell(index) {
+            currentCombo.splice(index, 1);
+            updateComboDisplay();
+            calculateStats();
+        }
+
+        function updateComboDisplay() {
+            const container = document.getElementById('comboSequence');
+            
+            if (currentCombo.length === 0) {
+                container.innerHTML = '<span style="color: var(--text-secondary); font-style: italic;">Click spells above to build your combo...</span>';
+                return;
+            }
+
+            container.innerHTML = '';
+            
+            currentCombo.forEach((spell, index) => {
+                if (index > 0) {
+                    const arrow = document.createElement('span');
+                    arrow.className = 'combo-arrow';
+                    arrow.textContent = '→';
+                    container.appendChild(arrow);
+                }
+
+                const spellElement = document.createElement('div');
+                spellElement.className = 'combo-spell';
+                spellElement.innerHTML = `
+                    <span>${spell}</span>
+                    <button class="remove-btn" onclick="removeSpell(${index})">×</button>
+                `;
+                container.appendChild(spellElement);
+            });
+        }
+
+        function calculateStats() {
+            let totalDamage = 0;
+            let totalMana = 0;
+            let totalCastTime = 0;
+
+            currentCombo.forEach(spell => {
+                const data = spellData[spell];
+                if (data) {
+                    totalDamage += data.damage;
+                    totalMana += data.mana;
+                    totalCastTime += data.castTime;
+                }
+            });
+
+            const dps = totalCastTime > 0 ? Math.round(totalDamage / totalCastTime) : 0;
+
+            document.getElementById('totalDamage').textContent = totalDamage;
+            document.getElementById('manaCost').textContent = totalMana;
+            document.getElementById('castTime').textContent = totalCastTime.toFixed(1) + 's';
+            document.getElementById('efficiency').textContent = dps;
+        }
+
+        function analyzeCombo() {
+            if (currentCombo.length === 0) {
+                alert('Please add some spells to your combo first!');
+                return;
+            }
+
+            let analysis = `Combo Analysis:\n\n`;
+            analysis += `Sequence: ${currentCombo.join(' → ')}\n\n`;
+            
+            // Calculate synergies
+            const elements = currentCombo.map(spell => spellData[spell]?.element).filter(Boolean);
+            const uniqueElements = [...new Set(elements)];
+            
+            if (uniqueElements.length > 2) {
+                analysis += `✨ Elemental Diversity Bonus: +15% damage\n`;
+            }
+            
+            if (elements.filter(e => e === 'lightning').length >= 2) {
+                analysis += `⚡ Lightning Synergy: Chain damage +25%\n`;
+            }
+            
+            if (elements.includes('fire') && elements.includes('ice')) {
+                analysis += `🌡️ Thermal Shock: +20% critical chance\n`;
+            }
+
+            analysis += `\nRecommendations:\n`;
+            if (currentCombo.length < 3) {
+                analysis += `• Consider adding more spells for higher damage\n`;
+            }
+            if (totalMana > 150) {
+                analysis += `• High mana cost - bring mana potions\n`;
+            }
+            if (totalCastTime > 8) {
+                analysis += `• Long cast time - use in safe situations\n`;
+            }
+
+            alert(analysis);
+        }
+
+        function clearCombo() {
+            currentCombo = [];
+            updateComboDisplay();
+            calculateStats();
+        }
+
+        function saveCombo() {
+            if (currentCombo.length === 0) {
+                alert('No combo to save!');
+                return;
+            }
+
+            const comboName = prompt('Enter a name for this combo:');
+            if (comboName) {
+                const savedCombos = JSON.parse(localStorage.getItem('savedCombos') || '{}');
+                savedCombos[comboName] = [...currentCombo];
+                localStorage.setItem('savedCombos', JSON.stringify(savedCombos));
+                alert('Combo saved successfully!');
+            }
+        }
+
+        function loadSuggestion(suggestion) {
+            currentCombo = [...suggestion.sequence];
+            updateComboDisplay();
+            calculateStats();
+        }
+
+        function renderSuggestions() {
+            const container = document.getElementById('suggestions');
+            container.innerHTML = '';
+
+            suggestedCombos.forEach(combo => {
+                const card = document.createElement('div');
+                card.className = 'suggestion-card';
+                card.onclick = () => loadSuggestion(combo);
+
+                const difficultyClass = `difficulty-${combo.difficulty}`;
+                
+                // Calculate stats for this combo
+                let damage = 0, mana = 0, castTime = 0;
+                combo.sequence.forEach(spell => {
+                    const data = spellData[spell];
+                    if (data) {
+                        damage += data.damage;
+                        mana += data.mana;
+                        castTime += data.castTime;
+                    }
+                });
+
+                card.innerHTML = `
+                    <div class="suggestion-title">${combo.name}</div>
+                    <div class="suggestion-sequence">
+                        ${combo.sequence.map(spell => `<span class="suggestion-spell">${spell}</span>`).join('<span class="combo-arrow">→</span>')}
+                    </div>
+                    <div class="suggestion-description">${combo.description}</div>
+                    <div class="suggestion-stats">
+                        <span>Damage: ${damage}</span>
+                        <span>Mana: ${mana}</span>
+                        <span class="difficulty-badge ${difficultyClass}">${combo.difficulty}</span>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize
+        renderSuggestions();
+        calculateStats();
+    </script>
+</body>
+</html>

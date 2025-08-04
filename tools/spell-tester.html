@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Spell Tester - Practice FIREBALL Pronunciation | MageArena.online</title>
+    <meta name="description" content="Interactive voice spell tester for Steam Mage Arena. Practice FIREBALL pronunciation with real-time feedback and accuracy scoring.">
+    <meta name="keywords" content="voice spell tester, fireball pronunciation, steam mage arena, voice recognition, spell practice">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Voice Spell Tester - Practice FIREBALL Pronunciation">
+    <meta property="og:description" content="Interactive voice spell tester for Steam Mage Arena with real-time feedback.">
+    <meta property="og:url" content="https://magearena.online/tools/spell-tester.html">
+    <meta property="og:type" content="article">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/tools/spell-tester.html">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/image/logo.png">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 4rem 0;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tool-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .spell-tester {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .spell-input {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .spell-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .feedback {
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .feedback-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .score {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .tips {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .tips-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tips-list li::before {
+            content: "🎯";
+            position: absolute;
+            left: 0;
+        }
+
+        .status {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .status.listening {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+
+        .status.processing {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .tool-title {
+                font-size: 2rem;
+            }
+            
+            .spell-display {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="/image/logo.png" alt="MageArena.online Logo" class="logo-img">
+                    <span>MageArena.online</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/steam-game.html" class="nav-link">Steam Game</a></li>
+                    <li><a href="/osrs.html" class="nav-link">OSRS Guides</a></li>
+                    <li><a href="/tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="/blog.html" class="nav-link">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="tool-header">
+                <h1 class="tool-title">🎤 Voice Spell Tester</h1>
+                <p class="tool-description">
+                    Practice your Steam Mage Arena spell pronunciation with our interactive voice recognition tool. 
+                    Get real-time feedback and improve your casting accuracy.
+                </p>
+            </div>
+
+            <div class="spell-tester">
+                <div class="spell-input">
+                    <div class="spell-display" id="spellDisplay">FIREBALL</div>
+                    <p>Say the spell name clearly into your microphone</p>
+                </div>
+
+                <div class="status" id="status" style="display: none;">
+                    Ready to listen...
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="startBtn">🎤 Start Practice</button>
+                    <button class="btn btn-secondary" id="changeSpellBtn">🔄 Change Spell</button>
+                    <button class="btn btn-secondary" id="resetBtn">🔄 Reset Score</button>
+                </div>
+
+                <div class="feedback" id="feedback" style="display: none;">
+                    <h3 class="feedback-title">Performance Feedback</h3>
+                    <div class="score">
+                        <span>Accuracy Score:</span>
+                        <span class="score-value" id="scoreValue">0%</span>
+                    </div>
+                    <div id="feedbackText">
+                        Click "Start Practice" to begin testing your pronunciation.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h3 class="tips-title">💡 Pronunciation Tips</h3>
+                <ul class="tips-list">
+                    <li><strong>Clear Articulation:</strong> Pronounce each syllable distinctly - "FIRE-BALL"</li>
+                    <li><strong>Proper Emphasis:</strong> Stress the first syllable - "FIRE-ball"</li>
+                    <li><strong>Consistent Volume:</strong> Speak at a steady, moderate volume</li>
+                    <li><strong>Quiet Environment:</strong> Use the tool in a noise-free room</li>
+                    <li><strong>Microphone Position:</strong> Keep your mic 6-12 inches from your mouth</li>
+                    <li><strong>Practice Regularly:</strong> Daily practice improves muscle memory</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const spells = ['FIREBALL', 'ICE SHARD', 'LIGHTNING BOLT', 'MAGIC MISSILE', 'HEAL'];
+        let currentSpell = 0;
+        let isListening = false;
+        let recognition = null;
+        let attempts = 0;
+        let successes = 0;
+
+        // Initialize speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+        }
+
+        const elements = {
+            spellDisplay: document.getElementById('spellDisplay'),
+            status: document.getElementById('status'),
+            startBtn: document.getElementById('startBtn'),
+            changeSpellBtn: document.getElementById('changeSpellBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            feedback: document.getElementById('feedback'),
+            scoreValue: document.getElementById('scoreValue'),
+            feedbackText: document.getElementById('feedbackText')
+        };
+
+        // Event listeners
+        elements.startBtn.addEventListener('click', toggleListening);
+        elements.changeSpellBtn.addEventListener('click', changeSpell);
+        elements.resetBtn.addEventListener('click', resetScore);
+
+        function toggleListening() {
+            if (!recognition) {
+                showError('Speech recognition not supported in this browser. Please use Chrome or Edge.');
+                return;
+            }
+
+            if (isListening) {
+                stopListening();
+            } else {
+                startListening();
+            }
+        }
+
+        function startListening() {
+            isListening = true;
+            elements.startBtn.textContent = '🛑 Stop Practice';
+            elements.status.style.display = 'block';
+            elements.status.className = 'status listening';
+            elements.status.textContent = '🎤 Listening... Say the spell now!';
+
+            recognition.start();
+        }
+
+        function stopListening() {
+            isListening = false;
+            elements.startBtn.textContent = '🎤 Start Practice';
+            elements.status.style.display = 'none';
+            
+            if (recognition) {
+                recognition.stop();
+            }
+        }
+
+        function changeSpell() {
+            currentSpell = (currentSpell + 1) % spells.length;
+            elements.spellDisplay.textContent = spells[currentSpell];
+            updateFeedback('Spell changed! Try pronouncing: ' + spells[currentSpell]);
+        }
+
+        function resetScore() {
+            attempts = 0;
+            successes = 0;
+            updateScore();
+            updateFeedback('Score reset! Ready for a fresh start.');
+        }
+
+        function updateScore() {
+            const accuracy = attempts > 0 ? Math.round((successes / attempts) * 100) : 0;
+            elements.scoreValue.textContent = accuracy + '%';
+            elements.feedback.style.display = 'block';
+        }
+
+        function updateFeedback(message) {
+            elements.feedbackText.textContent = message;
+            elements.feedback.style.display = 'block';
+        }
+
+        function showError(message) {
+            elements.status.style.display = 'block';
+            elements.status.className = 'status error';
+            elements.status.textContent = '❌ ' + message;
+        }
+
+        function calculateAccuracy(said, target) {
+            const saidClean = said.toLowerCase().replace(/[^a-z\s]/g, '');
+            const targetClean = target.toLowerCase().replace(/[^a-z\s]/g, '');
+            
+            // Simple similarity check
+            if (saidClean.includes(targetClean) || targetClean.includes(saidClean)) {
+                return 100;
+            }
+            
+            // Check for partial matches
+            const words = targetClean.split(' ');
+            let matches = 0;
+            for (const word of words) {
+                if (saidClean.includes(word)) {
+                    matches++;
+                }
+            }
+            
+            return Math.round((matches / words.length) * 100);
+        }
+
+        // Speech recognition event handlers
+        if (recognition) {
+            recognition.onresult = function(event) {
+                const said = event.results[0][0].transcript;
+                const target = spells[currentSpell];
+                const accuracy = calculateAccuracy(said, target);
+                
+                attempts++;
+                if (accuracy >= 70) {
+                    successes++;
+                }
+                
+                updateScore();
+                
+                if (accuracy >= 90) {
+                    updateFeedback(`🎉 Excellent! You said "${said}" - Perfect pronunciation!`);
+                } else if (accuracy >= 70) {
+                    updateFeedback(`✅ Good! You said "${said}" - Close enough! (${accuracy}% match)`);
+                } else {
+                    updateFeedback(`❌ You said "${said}" but the target was "${target}". Try again! (${accuracy}% match)`);
+                }
+                
+                stopListening();
+            };
+
+            recognition.onerror = function(event) {
+                showError('Recognition error: ' + event.error);
+                stopListening();
+            };
+
+            recognition.onend = function() {
+                if (isListening) {
+                    elements.status.className = 'status processing';
+                    elements.status.textContent = '🔄 Processing your speech...';
+                }
+            };
+        }
+
+        // Initialize
+        updateFeedback('Welcome! Click "Start Practice" to begin testing your spell pronunciation.');
+    </script>
+</body>
+</html>

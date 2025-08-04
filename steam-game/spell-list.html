@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Mage Arena Spell List - Complete Voice Spell Guide | MageArena.online</title>
+    <meta name="description" content="Complete Steam Mage Arena spell list with voice pronunciation guides, damage stats, mana costs, and casting tips for FIREBALL, ICE SHARD, LIGHTNING BOLT, and all magical spells.">
+    <meta name="keywords" content="steam mage arena spells, voice spells list, fireball pronunciation, ice shard, lightning bolt, mage arena spell guide">
+    <meta name="author" content="MageArena.online">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Steam Mage Arena Complete Spell List | MageArena.online">
+    <meta property="og:description" content="Master all Steam Mage Arena voice spells with our comprehensive pronunciation guide and spell statistics.">
+    <meta property="og:image" content="https://magearena.online/image/steam-spell-list-1200x630.jpg">
+    <meta property="og:url" content="https://magearena.online/steam-game/spell-list.html">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://magearena.online/steam-game/spell-list.html">
+    
+    <!-- Analytics -->
+    <script defer data-domain="magearena.online" src="https://click.pageview.click/js/script.js"></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4PSGNYXZZ7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4PSGNYXZZ7');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --steam-blue: #1b2838;
+            --steam-highlight: #66c0f4;
+            --fire-red: #ff4444;
+            --ice-blue: #4488ff;
+            --lightning-yellow: #ffdd44;
+            --arcane-purple: #8844ff;
+            --text-primary: #c7d5e0;
+            --text-secondary: #8f98a0;
+            --bg-primary: #1b2838;
+            --bg-secondary: #2a475e;
+            --bg-dark: #171a21;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--steam-blue), var(--bg-secondary));
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--steam-highlight);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+        }
+
+        .main-content {
+            padding: 4rem 0;
+        }
+
+        .spell-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .spell-card {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .spell-card.fire { border-color: var(--fire-red); }
+        .spell-card.ice { border-color: var(--ice-blue); }
+        .spell-card.lightning { border-color: var(--lightning-yellow); }
+        .spell-card.arcane { border-color: var(--arcane-purple); }
+
+        .spell-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(102, 192, 244, 0.15);
+        }
+
+        .spell-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .spell-icon {
+            font-size: 2.5rem;
+        }
+
+        .spell-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .spell-card.fire .spell-name { color: var(--fire-red); }
+        .spell-card.ice .spell-name { color: var(--ice-blue); }
+        .spell-card.lightning .spell-name { color: var(--lightning-yellow); }
+        .spell-card.arcane .spell-name { color: var(--arcane-purple); }
+
+        .pronunciation-section {
+            background: var(--bg-dark);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pronunciation-title {
+            font-weight: 600;
+            color: var(--steam-highlight);
+            margin-bottom: 0.5rem;
+        }
+
+        .pronunciation-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pronunciation-tips {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .spell-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--bg-dark);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--steam-highlight);
+        }
+
+        .spell-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .nav-breadcrumb {
+            background: var(--bg-secondary);
+            padding: 1rem 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .breadcrumb a {
+            color: var(--steam-highlight);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .spell-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .spell-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb Navigation -->
+    <nav class="nav-breadcrumb">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a>
+                <span>→</span>
+                <a href="/steam-game.html">Steam Game</a>
+                <span>→</span>
+                <span>Spell List</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="page-title">Complete Spell List</h1>
+            <p class="page-subtitle">Master every voice spell in Steam Mage Arena with perfect pronunciation</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="spell-grid">
+                <!-- FIREBALL -->
+                <div class="spell-card fire">
+                    <div class="spell-header">
+                        <span class="spell-icon">🔥</span>
+                        <h2 class="spell-name">FIREBALL</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"FIRE-ball"</div>
+                        <div class="pronunciation-tips">
+                            Emphasize "FIRE" strongly, pause briefly, then say "ball" clearly. 
+                            Avoid rushing or mumbling.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Damage</div>
+                            <div class="stat-value">85-120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">25</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">1.2s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Range</div>
+                            <div class="stat-value">8 meters</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        The classic fire spell. High damage with moderate mana cost. 
+                        Effective against most enemies and excellent for burst damage builds.
+                    </p>
+                </div>
+
+                <!-- ICE SHARD -->
+                <div class="spell-card ice">
+                    <div class="spell-header">
+                        <span class="spell-icon">❄️</span>
+                        <h2 class="spell-name">ICE SHARD</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"ICE-shard"</div>
+                        <div class="pronunciation-tips">
+                            Clear "ICE" sound, then crisp "shard" with hard 'sh' sound. 
+                            Speak with confidence.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Damage</div>
+                            <div class="stat-value">60-85</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">20</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">1.0s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Range</div>
+                            <div class="stat-value">10 meters</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Fast-casting ice spell with slowing effect. Lower damage but applies 
+                        frost debuff that reduces enemy movement speed by 30% for 3 seconds.
+                    </p>
+                </div>
+
+                <!-- LIGHTNING BOLT -->
+                <div class="spell-card lightning">
+                    <div class="spell-header">
+                        <span class="spell-icon">⚡</span>
+                        <h2 class="spell-name">LIGHTNING BOLT</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"LIGHT-ning BOLT"</div>
+                        <div class="pronunciation-tips">
+                            Three syllables: "LIGHT-ning" with emphasis on LIGHT, 
+                            then sharp "BOLT". Speak quickly but clearly.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Damage</div>
+                            <div class="stat-value">70-95</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">30</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">0.8s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Range</div>
+                            <div class="stat-value">12 meters</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Instant travel lightning spell with chain potential. Can jump to 
+                        nearby enemies within 3 meters, dealing 50% damage to secondary targets.
+                    </p>
+                </div>
+
+                <!-- MAGIC MISSILE -->
+                <div class="spell-card arcane">
+                    <div class="spell-header">
+                        <span class="spell-icon">🔮</span>
+                        <h2 class="spell-name">MAGIC MISSILE</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"MAG-ic MIS-sile"</div>
+                        <div class="pronunciation-tips">
+                            Clear separation: "MAG-ic" then "MIS-sile". 
+                            Don't rush the middle syllables.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Damage</div>
+                            <div class="stat-value">45-60</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">15</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">0.9s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Range</div>
+                            <div class="stat-value">15 meters</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Reliable homing spell that never misses. Lower damage but guaranteed hit 
+                        makes it perfect for finishing off low-health enemies or mobile targets.
+                    </p>
+                </div>
+
+                <!-- HEAL -->
+                <div class="spell-card arcane">
+                    <div class="spell-header">
+                        <span class="spell-icon">💚</span>
+                        <h2 class="spell-name">HEAL</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"HEEL"</div>
+                        <div class="pronunciation-tips">
+                            Simple one syllable. Long "ee" sound like "heel" of your foot. 
+                            Speak with calm confidence.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Healing</div>
+                            <div class="stat-value">80-120</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">35</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">2.0s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Range</div>
+                            <div class="stat-value">Self</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Essential survival spell. Longer cast time makes you vulnerable, 
+                        but provides substantial health restoration. Plan usage carefully.
+                    </p>
+                </div>
+
+                <!-- SHIELD -->
+                <div class="spell-card arcane">
+                    <div class="spell-header">
+                        <span class="spell-icon">🛡️</span>
+                        <h2 class="spell-name">SHIELD</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"SHEELD"</div>
+                        <div class="pronunciation-tips">
+                            One syllable with long "ee" sound. Similar to "heal" but 
+                            with "sh" start and "ld" ending.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Absorption</div>
+                            <div class="stat-value">150-200</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">40</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">1.5s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Duration</div>
+                            <div class="stat-value">30s</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Protective barrier that absorbs incoming damage. Essential for 
+                        defensive builds. Shield strength scales with your magic power.
+                    </p>
+                </div>
+
+                <!-- TELEPORT -->
+                <div class="spell-card arcane">
+                    <div class="spell-header">
+                        <span class="spell-icon">✨</span>
+                        <h2 class="spell-name">TELEPORT</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"TEL-e-port"</div>
+                        <div class="pronunciation-tips">
+                            Three clear syllables: "TEL-e-port". Emphasize the first syllable, 
+                            then smooth transition through the rest.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Distance</div>
+                            <div class="stat-value">5-8m</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">50</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">1.8s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cooldown</div>
+                            <div class="stat-value">8s</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Instant movement spell for positioning and escaping. High mana cost 
+                        and cooldown limit frequent use. Master timing for maximum effectiveness.
+                    </p>
+                </div>
+
+                <!-- METEOR -->
+                <div class="spell-card fire">
+                    <div class="spell-header">
+                        <span class="spell-icon">☄️</span>
+                        <h2 class="spell-name">METEOR</h2>
+                    </div>
+                    
+                    <div class="pronunciation-section">
+                        <h3 class="pronunciation-title">Pronunciation Guide</h3>
+                        <div class="pronunciation-text">"MEE-tee-or"</div>
+                        <div class="pronunciation-tips">
+                            Three syllables with emphasis on first: "MEE-tee-or". 
+                            Clear pronunciation of each syllable is crucial.
+                        </div>
+                    </div>
+                    
+                    <div class="spell-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Damage</div>
+                            <div class="stat-value">200-300</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Mana Cost</div>
+                            <div class="stat-value">80</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Cast Time</div>
+                            <div class="stat-value">3.5s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Area</div>
+                            <div class="stat-value">4m radius</div>
+                        </div>
+                    </div>
+                    
+                    <p class="spell-description">
+                        Ultimate fire spell with massive area damage. Long cast time and high 
+                        mana cost require careful positioning. Devastating against groups.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Add pronunciation playback simulation
+        document.querySelectorAll('.pronunciation-text').forEach(element => {
+            element.addEventListener('click', function() {
+                const spellName = this.textContent.replace(/['"]/g, '');
+                
+                // Visual feedback
+                this.style.transform = 'scale(1.1)';
+                this.style.color = 'var(--steam-highlight)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                    this.style.color = '';
+                }, 500);
+                
+                console.log(`Playing pronunciation for: ${spellName}`);
+            });
+            
+            // Add cursor pointer to indicate clickable
+            element.style.cursor = 'pointer';
+            element.title = 'Click to hear pronunciation';
+        });
+
+        // Spell card interaction
+        document.querySelectorAll('.spell-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const spellIcon = this.querySelector('.spell-icon');
+                spellIcon.style.transform = 'scale(1.2) rotate(10deg)';
+                spellIcon.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const spellIcon = this.querySelector('.spell-icon');
+                spellIcon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
